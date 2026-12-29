@@ -1,0 +1,71 @@
+{
+  "Comment": "Hermes AI OS Layer 16 HITL Standard Workflow (GAP-01 Zero-SQS-Token Pattern)",
+  "StartAt": "DispatchAndWaitViaTokenBroker",
+  "States": {
+    "DispatchAndWaitViaTokenBroker": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "TimeoutSecondsPath": "$.timeout_seconds",
+      "Parameters": {
+        "FunctionName": "${hitl_token_broker_lambda_arn}",
+        "Payload": {
+          "task_token.$": "$$.Task.Token",
+          "execution_id.$": "$$.Execution.Id",
+          "tenant_id.$": "$.tenant_id",
+          "case_id.$": "$.case_id",
+          "escalation_seq.$": "$.escalation_seq",
+          "priority.$": "$.priority",
+          "sla_deadline_at.$": "$.sla_deadline_at",
+          "dual_control_required.$": "$.dual_control_required",
+          "is_sar_restricted.$": "$.is_sar_restricted",
+          "explainability_trace_ref.$": "$.explainability_trace_ref"
+        }
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.Timeout"],
+          "ResultPath": "$.timeout_error",
+          "Next": "EscalateSlaTimeoutFailClosed"
+        },
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.workflow_error",
+          "Next": "EscalateSlaTimeoutFailClosed"
+        }
+      ],
+      "Next": "SealAuditAndCallback"
+    },
+    "EscalateSlaTimeoutFailClosed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${hitl_sla_escalation_lambda_arn}",
+        "Payload": {
+          "execution_id.$": "$$.Execution.Id",
+          "tenant_id.$": "$.tenant_id",
+          "case_id.$": "$.case_id",
+          "escalation_seq.$": "$.escalation_seq",
+          "reason": "HUMAN_WAIT_TIMEOUT_FAIL_CLOSED"
+        }
+      },
+      "End": true
+    },
+    "SealAuditAndCallback": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${hitl_seal_and_callback_lambda_arn}",
+        "Payload.$": "$"
+      },
+      "End": true
+    }
+  }
+}
