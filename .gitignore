@@ -1,0 +1,31 @@
+# Python & Pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & Secrets (Never commit credentials or local overrides)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+!tests/**/test_*secret*.py
+
+# Terraform & Local Build Artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+
+# OS & Editor Temp Files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
