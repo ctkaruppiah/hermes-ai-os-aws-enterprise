@@ -1,0 +1,43 @@
+name: Hermes DB & Security Invariants CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  postgres-rls-and-security-suite:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hermes_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          pip install --upgrade pip
+          pip install pytest "psycopg[binary]"
+
+      - name: Run pytest security & integration suite as non-superuser hermes_app_role
+        env:
+          HERMES_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/hermes_test
+        run: |
+          pytest -v tests/

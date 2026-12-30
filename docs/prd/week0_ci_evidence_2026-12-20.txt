@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ctkar\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\hermes-ai-os
+plugins: anyio-4.13.0, langsmith-0.8.5
+collecting ... collected 13 items
+
+tests/integration/test_hitl_internal_router.py::test_atomic_claim_and_release_lifecycle 
+[CI EVIDENCE] Fresh DB='hermes_test_fresh' (pre-migration tables=0) | PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu | pgvector=1.0.0 | current_user='hermes_test_runner', rolsuper=False, rolbypassrls=False (inherits hermes_app_role)
+PASSED
+tests/integration/test_hitl_internal_router.py::test_dual_control_maker_checker_and_return_to_maker_flow PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_dual_control_blocks_self_approval_and_single_maker_completion PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_blocks_pii_vault_deletion PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_fn_wipe_terminal_hitl_tokens_wipes_sar_after_grace_window PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_duplicate_escalation_seq_rejected PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_release_blocked PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_outbox_receipt_immutable PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_callback_https_and_outbox_enum_constraints PASSED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_cross_tenant_hitl_isolation_and_fail_closed PASSED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition PASSED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_audit_tables_forbid_delete_by_hermes_app_role PASSED
+tests/security/test_tenant_postgres_saver.py::test_two_tenants_share_same_thread_id_safely PASSED
+
+============================== warnings summary ===============================
+..\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 13 passed, 1 warning in 338.18s (0:05:38) ==================
