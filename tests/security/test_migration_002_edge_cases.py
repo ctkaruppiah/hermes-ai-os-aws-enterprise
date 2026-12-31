@@ -347,3 +347,24 @@ def test_all_tenant_tables_reject_unverified_set_local(app_conn):
                 cur.execute("DELETE FROM checkpoints WHERE thread_id = 'thread-1';")
                 cur.execute("DELETE FROM pii_token_vault WHERE token_id = %s;", (tok_id,))
                 cur.execute("DELETE FROM decision_outbox WHERE request_id = %s;", (req_id,))
+
+def test_every_tenant_table_has_signed_policy(app_conn):
+    """Test 9/9: Catalog invariant — every public table or partition with tenant_id must enforce a RESTRICTIVE hermes_verify_rls_context policy."""
+    with app_conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT c.relname
+              FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+              JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'tenant_id'
+             WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') AND NOT a.attisdropped
+               AND NOT EXISTS (
+                   SELECT 1 FROM pg_policies p
+                    WHERE p.schemaname = n.nspname AND p.tablename = c.relname
+                      AND p.permissive = 'RESTRICTIVE' AND p.cmd = 'ALL'
+                      AND p.qual LIKE '%%hermes_verify_rls_context%%'
+                      AND p.with_check LIKE '%%hermes_verify_rls_context%%'
+               );
+            """
+        )
+        assert cur.fetchall() == [], "Every tenant-scoped table/partition must have a RESTRICTIVE signed context policy"
