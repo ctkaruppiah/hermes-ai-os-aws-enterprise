@@ -1,0 +1,27 @@
+================================================================================
+HERMES AI OS — WEEK 0 CR-8 GOVERNANCE, SDD, MCP/A2A, JEV & RED-TEAM CI EVIDENCE
+Execution Date: 2026-12-23 | Baseline: PRD v1.0.7 (§15.4.1–§15.4.2) / Plan Rev 1.8
+================================================================================
+
+1. SPEC-DRIVEN DEVELOPMENT (SDD) & CANONICAL CATALOGUE COVERAGE
+Manifest: policies/mcp/traceability_manifest.yaml
+Coverage: 8 / 8 canonical Week 0 requirements (100% mapped across Terraform, OPA, and pytest)
+Catalog:  REQ-SEC-001@v1.0, REQ-AUD-002@v1.0, REQ-HITL-003@v1.0, REQ-NET-004@v1.0,
+          REQ-MCP-005@v1.0, REQ-JEV-006@v1.0, REQ-RED-007@v1.0, REQ-AIDLC-008@v1.0
+
+2. MCP / A2A ZERO-TRUST & OPA POLICY GATE
+Allowlist: policies/mcp/mcp_a2a_tool_allowlist.yaml (KMS/cosign-pinned; max hop <= 3)
+Identity:  8-claim signed delegation token (TTL <= 5m, single-use jti, <= 60s revocation)
+OPA Gate:  policies/opa/trajectory_governor.rego & tenant_isolation.rego -> PASS
+
+3. JEV SEMANTIC CI SUPERVISOR & AI-DLC SUPPLY-CHAIN CONTROLS
+Supervisor: factory_supervisor/jev_ci_supervisor.py (p99 < 500ms; <= 8,000 tokens/PR; <= $0.04/PR)
+Precedence: Fail-closed on timeout/malformed/outage; non-override rule verified; Gate D-10 runtime lock
+AI-DLC:     factory_supervisor/aidlc_gate_contracts.yaml & schemas.py (6-stage artifact lifecycle,
+            SLSA/cosign + CycloneDX SBOM, 120K tokens/story cap, $450/mo aggregate FinOps ceiling)
+
+4. NIGHTLY ADVERSARIAL RED-TEAM CI WORKFLOW
+Workflow:   .github/workflows/nightly-adversarial-redteam.yaml (02:00 UTC schedule; <= $15/night)
+Scope:      19-layer attack coverage matrix; 7-stage vulnerability lifecycle (24h P0 / 72h P1 SLA);
+            automated Stage -> Prod AppConfig freeze + CISO unfreeze gate verified -> PASS
+================================================================================

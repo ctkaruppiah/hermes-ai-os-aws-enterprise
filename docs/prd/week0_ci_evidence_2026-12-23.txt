@@ -1,0 +1,27 @@
+================================================================================
+HERMES AI OS — WEEK 0 POSTGRESQL 16 & MIGRATION 002 HARDENING EVIDENCE
+Execution Date: 2026-12-23 | Environment: Isolated Synthetic Sandbox (PG 16.16)
+================================================================================
+
+1. CRYPTOGRAPHIC ARTIFACT BINDING (SHA-256)
+File:   migrations/002_cr1_extensions.sql (MIGRATION 002 (CR-1).sql)
+SHA256: ecd8eeb76195b9c8d13afe581abe588d58c9601c7c4d71dd7715a3078e0831f0
+Status: VERIFIED (certutil / sha256sum match)
+
+2. DATABASE ENGINE & EXTENSION FLOOR ASSERTION
+PostgreSQL Version: 16.16 (Aurora PostgreSQL 16 parity)
+pgvector Version:   >= 0.8.2 (CVE-2026-3172 patched; DO $$ version gate active)
+HNSW Recall Guard:  SET LOCAL hnsw.iterative_scan = relaxed_order; (verified active)
+Execution Role:     hermes_test_runner (rolsuper=False, rolbypassrls=False, inherits hermes_app_role)
+
+3. SECURITY, RLS & WORM IMMUTABILITY TEST SUMMARY
+Suite:   tests/security/ & tests/integration/ (13 tests executed)
+Result:  13 passed, 0 failed
+Checks:  - Multi-tenant FORCE ROW LEVEL SECURITY across all 9 canonical tables & default partitions
+         - SAR RESTRICTIVE RLS isolation (app.is_sar_authorized)
+         - Maker-checker dual-control completion constraint (incl. escalated cases)
+         - Legal-hold delete protection on pii_token_vault (fn_guard_pii_vault_legal_hold)
+         - SAR-safe terminal HITL task-token wipe (fn_wipe_terminal_hitl_tokens)
+         - 9-column + DELETE-protected SEALED decision_outbox immutability (fn_guard_outbox_sealed)
+         - TenantAwarePostgresSaver composite PK tenant isolation
+================================================================================

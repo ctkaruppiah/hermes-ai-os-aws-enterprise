@@ -95,12 +95,70 @@ BEGIN
     PERFORM set_config('app.current_actor_id', coalesce(p_actor_id, ''), TRUE);
     PERFORM set_config('app.is_sar_authorized', CASE WHEN p_sar_authorized THEN 'true' ELSE 'false' END, TRUE);
     PERFORM set_config('app.ctx_verified', 'true', TRUE);
+    PERFORM set_config(
+        'app.ctx_proof',
+        encode(hmac(convert_to(concat_ws('|', txid_current()::TEXT, pg_backend_pid()::TEXT, p_tenant_id, CASE WHEN p_sar_authorized THEN 'true' ELSE 'false' END, coalesce(p_actor_id, '')), 'UTF8'), v_secret, 'sha256'), 'hex'),
+        TRUE
+    );
+    PERFORM set_config('app.ctx_key_id', p_key_id, TRUE);
 END;
 $$;
 
 ALTER FUNCTION hermes_bind_session_context(TEXT, TEXT, BOOLEAN, BIGINT, TEXT, TEXT)
     OWNER TO hermes_ctx_binder_owner;
 REVOKE ALL ON FUNCTION hermes_bind_session_context(TEXT, TEXT, BOOLEAN, BIGINT, TEXT, TEXT) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION hermes_verify_rls_context(
+    p_row_tenant_id     TEXT,
+    p_is_sar_restricted BOOLEAN DEFAULT FALSE
+)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+    v_secret      BYTEA;
+    v_tenant      TEXT := NULLIF(current_setting('app.current_tenant_id', TRUE), '');
+    v_sar         TEXT := COALESCE(current_setting('app.is_sar_authorized', TRUE), 'false');
+    v_key_id      TEXT := NULLIF(current_setting('app.ctx_key_id', TRUE), '');
+    v_proof       TEXT := NULLIF(current_setting('app.ctx_proof', TRUE), '');
+    v_expected    TEXT;
+BEGIN
+    IF v_tenant IS NULL OR v_key_id IS NULL OR v_proof IS NULL THEN
+        RETURN FALSE;
+    END IF;
+    IF p_row_tenant_id IS DISTINCT FROM v_tenant THEN
+        RETURN FALSE;
+    END IF;
+    IF p_is_sar_restricted AND v_sar <> 'true' THEN
+        RETURN FALSE;
+    END IF;
+
+    SELECT hmac_secret INTO v_secret
+      FROM hermes_internal_ctx_keys
+     WHERE key_id = v_key_id AND is_active = TRUE;
+
+    IF v_secret IS NULL THEN
+        RETURN FALSE;
+    END IF;
+
+    v_expected := encode(
+        hmac(
+            convert_to(concat_ws('|', txid_current()::TEXT, pg_backend_pid()::TEXT, v_tenant, v_sar, coalesce(current_setting('app.current_actor_id', TRUE), '')), 'UTF8'),
+            v_secret,
+            'sha256'
+        ),
+        'hex'
+    );
+    RETURN v_expected = lower(v_proof);
+END;
+$$;
+
+ALTER FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) OWNER TO hermes_ctx_binder_owner;
+REVOKE ALL ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) TO hermes_app_role;
 
 -- 1. hitl_cases: <=15m task-token wipe, case_status enum (incl. TIMED_OUT),
 --    active_execution_id re-dispatch safety (GAP-03), dual-control, SAR RLS & claim TTL
@@ -145,20 +203,8 @@ CREATE INDEX idx_hitl_cases_queue_status ON hitl_cases (tenant_id, case_status, 
 -- RESTRICTIVE verified-context & SAR DB-level policy on parent hitl_cases (GAP-02)
 CREATE POLICY hitl_cases_verified_ctx_and_sar ON hitl_cases
     AS RESTRICTIVE FOR ALL
-    USING (
-        COALESCE(current_setting('app.ctx_verified', true), 'false') = 'true'
-        AND (
-            NOT is_sar_restricted
-            OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
-        )
-    )
-    WITH CHECK (
-        COALESCE(current_setting('app.ctx_verified', true), 'false') = 'true'
-        AND (
-            NOT is_sar_restricted
-            OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
-        )
-    );
+    USING (current_user = 'hermes_token_wipe_owner' OR hermes_verify_rls_context(tenant_id, is_sar_restricted))
+    WITH CHECK (current_user = 'hermes_token_wipe_owner' OR hermes_verify_rls_context(tenant_id, is_sar_restricted));
 
 -- Enforce tenant + verified-context + SAR RLS directly on default partitions
 ALTER TABLE hitl_cases_default ENABLE ROW LEVEL SECURITY;
@@ -168,20 +214,8 @@ CREATE POLICY hitl_cases_default_tenant_isolation ON hitl_cases_default
     WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
 CREATE POLICY hitl_cases_default_verified_ctx_and_sar ON hitl_cases_default
     AS RESTRICTIVE FOR ALL
-    USING (
-        COALESCE(current_setting('app.ctx_verified', true), 'false') = 'true'
-        AND (
-            NOT is_sar_restricted
-            OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
-        )
-    )
-    WITH CHECK (
-        COALESCE(current_setting('app.ctx_verified', true), 'false') = 'true'
-        AND (
-            NOT is_sar_restricted
-            OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
-        )
-    );
+    USING (current_user = 'hermes_token_wipe_owner' OR hermes_verify_rls_context(tenant_id, is_sar_restricted))
+    WITH CHECK (current_user = 'hermes_token_wipe_owner' OR hermes_verify_rls_context(tenant_id, is_sar_restricted));
 
 ALTER TABLE compliance_knowledge_chunks_default ENABLE ROW LEVEL SECURITY;
 ALTER TABLE compliance_knowledge_chunks_default FORCE ROW LEVEL SECURITY;
@@ -412,6 +446,7 @@ BEGIN
 END $$;
 
 GRANT USAGE ON SCHEMA public TO hermes_token_wipe_owner;
+GRANT EXECUTE ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) TO hermes_token_wipe_owner;
 GRANT SELECT ON hitl_cases TO hermes_token_wipe_owner;
 GRANT UPDATE (task_token_encrypted, token_wiped_at) ON hitl_cases TO hermes_token_wipe_owner;
 
@@ -425,13 +460,17 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
 SET app.ctx_verified = 'true'
-SET app.is_sar_authorized = 'true'
 AS $$
 DECLARE
-    v_rows INTEGER;
+    v_rows    INTEGER;
+    v_tenant  TEXT := NULLIF(current_setting('app.current_tenant_id', true), '');
 BEGIN
-    IF NULLIF(current_setting('app.current_tenant_id', true), '') IS NULL THEN
+    IF v_tenant IS NULL THEN
         RAISE EXCEPTION 'app.current_tenant_id must be set before token wipe';
+    END IF;
+
+    IF NOT hermes_verify_rls_context(v_tenant, FALSE) THEN
+        RAISE EXCEPTION 'unverified session context' USING ERRCODE = '28000';
     END IF;
 
     -- Targeted execution-scoped wipe during re-dispatch (never wipes a newer active child execution's token)

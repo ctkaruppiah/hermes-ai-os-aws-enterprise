@@ -1,0 +1,64 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ctkar\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\hermes-ai-os
+plugins: anyio-4.13.0, langsmith-0.8.5
+collecting ... collected 32 items
+
+tests/security/test_dual_control_and_legal_hold.py::test_dual_control_blocks_self_approval_and_single_maker_completion PASSED [  3%]
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_blocks_pii_vault_deletion PASSED [  6%]
+tests/security/test_dual_control_and_legal_hold.py::test_fn_wipe_terminal_hitl_tokens_wipes_sar_after_grace_window PASSED [  9%]
+tests/security/test_dual_control_and_legal_hold.py::test_duplicate_escalation_seq_rejected PASSED [ 12%]
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_release_blocked PASSED [ 15%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_outbox_receipt_immutable PASSED [ 18%]
+tests/security/test_dual_control_and_legal_hold.py::test_callback_https_and_outbox_enum_constraints PASSED [ 21%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[calibrated_risk_score = 0.01] PASSED [ 25%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[faithfulness_score = 1] PASSED [ 28%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[governance_versions = '{"x": 1}'] PASSED [ 31%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[published_at = NOW()] PASSED [ 34%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[idempotency_key = 'changed'] PASSED [ 37%]
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[receipt_status = 'PROVISIONAL'] PASSED [ 40%]
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[0 seconds] PASSED [ 43%]
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[-1 day] PASSED [ 46%]
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[None] PASSED [ 50%]
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[1 minute] PASSED [ 53%]
+tests/security/test_migration_002_edge_cases.py::test_forged_true_ctx_verified_and_tampered_hmac_rejected PASSED [ 56%]
+tests/security/test_migration_002_edge_cases.py::test_timed_out_and_active_execution_wipe_isolation PASSED [ 59%]
+tests/security/test_migration_002_edge_cases.py::test_outbox_delete_trigger_allows_unsealed_blocks_sealed PASSED [ 62%]
+tests/security/test_migration_002_edge_cases.py::test_session_restore_preserves_exact_tenant_and_non_sar_permissions PASSED [ 65%]
+tests/security/test_migration_002_edge_cases.py::test_targeted_wipe_does_not_leave_sar_proof PASSED [ 68%]
+tests/security/test_migration_002_edge_cases.py::test_wipe_rejects_unverified_spoofed_tenant_id PASSED [ 71%]
+tests/security/test_migration_002_edge_cases.py::test_forged_actor_id_invalidates_proof PASSED [ 75%]
+tests/security/test_migration_002_edge_cases.py::test_all_tenant_tables_reject_unverified_set_local PASSED [ 78%]
+tests/security/test_migration_002_edge_cases.py::test_every_tenant_table_has_signed_policy PASSED [ 81%]
+tests/security/test_rls_tenant_and_sar_isolation.py::test_cross_tenant_hitl_isolation_and_fail_closed PASSED [ 84%]
+tests/security/test_rls_tenant_and_sar_isolation.py::test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition PASSED [ 87%]
+tests/security/test_rls_tenant_and_sar_isolation.py::test_audit_tables_forbid_delete_by_hermes_app_role PASSED [ 90%]
+tests/security/test_tenant_postgres_saver.py::test_two_tenants_share_same_thread_id_safely PASSED [ 93%]
+tests/integration/test_hitl_internal_router.py::test_atomic_claim_and_release_lifecycle PASSED [ 96%]
+tests/integration/test_hitl_internal_router.py::test_dual_control_maker_checker_and_return_to_maker_flow PASSED [100%]
+
+============================== warnings summary ===============================
+..\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 32 passed, 1 warning in 2.02s ========================
+ 
+=== COMMIT ID === 
+23a5ae0dc5c553122e13bed514dafb2564f8f56d
+ 
+=== MIGRATION SHA-256 HASHES (LF) === 
+SHA256 hash of migrations\001_baseline_schema.sql:
+431568a6d670bec433cb69214d218127b537d4dcd838c2f3555ae6ddbb80cae3
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of migrations\002_cr1_extensions.sql:
+acce9be149ca90954dad9b56073f98b3a9b0f776b3d6908f0b71136c0ed9185f
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of migrations\003_signed_tenant_context.sql:
+594b48605751d9169de6649a83a9ee49e16a645eb1b1b76e729f45dff5a0ee3c
+CertUtil: -hashfile command completed successfully.

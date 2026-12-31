@@ -1,0 +1,255 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ctkar\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\hermes-ai-os
+plugins: anyio-4.13.0, langsmith-0.8.5
+collecting ... collected 23 items
+
+tests/security/test_dual_control_and_legal_hold.py::test_dual_control_blocks_self_approval_and_single_maker_completion 
+[CI EVIDENCE] Fresh DB='hermes_test_fresh' (pre-migration tables=0) | PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu | pgvector=0.8.2 | current_user='hermes_test_runner', rolsuper=False, rolbypassrls=False (inherits hermes_app_role)
+PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_blocks_pii_vault_deletion PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_fn_wipe_terminal_hitl_tokens_wipes_sar_after_grace_window PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_duplicate_escalation_seq_rejected PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_legal_hold_release_blocked PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_outbox_receipt_immutable PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_callback_https_and_outbox_enum_constraints PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[calibrated_risk_score = 0.01] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[faithfulness_score = 1] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[governance_versions = '{"x": 1}'] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[published_at = NOW()] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[idempotency_key = 'changed'] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_sealed_row_rejects_any_column_change[receipt_status = 'PROVISIONAL'] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[0 seconds] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[-1 day] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[None] PASSED
+tests/security/test_dual_control_and_legal_hold.py::test_wipe_grace_window_cannot_be_bypassed[1 minute] PASSED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_cross_tenant_hitl_isolation_and_fail_closed FAILED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition FAILED
+tests/security/test_rls_tenant_and_sar_isolation.py::test_audit_tables_forbid_delete_by_hermes_app_role PASSED
+tests/security/test_tenant_postgres_saver.py::test_two_tenants_share_same_thread_id_safely PASSED
+tests/integration/test_hitl_internal_router.py::test_atomic_claim_and_release_lifecycle FAILED
+tests/integration/test_hitl_internal_router.py::test_dual_control_maker_checker_and_return_to_maker_flow FAILED
+
+================================== FAILURES ===================================
+______________ test_cross_tenant_hitl_isolation_and_fail_closed _______________
+
+app_conn = <psycopg.Connection [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedd088140>
+
+    def test_cross_tenant_hitl_isolation_and_fail_closed(app_conn):
+        case_id = str(uuid.uuid4())
+        with app_conn.cursor() as cur:
+            # Tenant A inserts a standard case
+            set_tenant_context(cur, "tenant-alpha", is_sar_authorized=False)
+>           cur.execute(
+                """
+                INSERT INTO hitl_cases (
+                    tenant_id, case_id, execution_arn, task_token_encrypted,
+                    case_status, priority
+                ) VALUES (%s, %s, %s, %s, 'PENDING_REVIEW', 'P2');
+                """,
+                ("tenant-alpha", case_id, "arn:aws:states:us-east-1:123:exec:1", b"enc-tok"),
+            )
+
+tests\security\test_rls_tenant_and_sar_isolation.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff8e90>
+query = "\n            INSERT INTO hitl_cases (\n                tenant_id, case_id, execution_arn, task_token_encrypted,\n                case_status, priority\n            ) VALUES (%s, %s, %s, %s, 'PENDING_REVIEW', 'P2');\n            "
+params = ('tenant-alpha', '903ea54a-e258-4860-a7a3-34a843447886', 'arn:aws:states:us-east-1:123:exec:1', b'enc-tok')
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.UndefinedTable: relation "hitl_cases" does not exist
+E           LINE 2:             INSERT INTO hitl_cases (
+E                                           ^
+
+C:\Users\ctkar\anaconda3\Lib\site-packages\psycopg\cursor.py:117: UndefinedTable
+_______ test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition _______
+
+app_conn = <psycopg.Connection [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff5400>
+
+    def test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition(app_conn):
+        sar_case_id = str(uuid.uuid4())
+        with app_conn.cursor() as cur:
+            # BSA officer creates SAR-restricted case
+            set_tenant_context(cur, "tenant-alpha", is_sar_authorized=True)
+>           cur.execute(
+                """
+                INSERT INTO hitl_cases (
+                    tenant_id, case_id, execution_arn, task_token_encrypted,
+                    case_status, priority, is_sar_restricted
+                ) VALUES (%s, %s, %s, %s, 'PENDING_REVIEW', 'P1', TRUE);
+                """,
+                ("tenant-alpha", sar_case_id, "arn:aws:states:us-east-1:123:exec:2", b"sar-tok"),
+            )
+
+tests\security\test_rls_tenant_and_sar_isolation.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff9010>
+query = "\n            INSERT INTO hitl_cases (\n                tenant_id, case_id, execution_arn, task_token_encrypted,\n   ...tatus, priority, is_sar_restricted\n            ) VALUES (%s, %s, %s, %s, 'PENDING_REVIEW', 'P1', TRUE);\n            "
+params = ('tenant-alpha', 'f7d68bac-715e-4ad4-9dbb-9a1a4ef40e2a', 'arn:aws:states:us-east-1:123:exec:2', b'sar-tok')
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.UndefinedColumn: column "execution_arn" of relation "hitl_cases" does not exist
+E           LINE 3:                 tenant_id, case_id, execution_arn, task_toke...
+E                                                       ^
+
+C:\Users\ctkar\anaconda3\Lib\site-packages\psycopg\cursor.py:117: UndefinedColumn
+___________________ test_atomic_claim_and_release_lifecycle ___________________
+
+app_conn = <psycopg.Connection [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff7200>
+
+    def test_atomic_claim_and_release_lifecycle(app_conn):
+        case_id = str(uuid.uuid4())
+        with app_conn.cursor() as cur:
+            set_tenant_context(cur, "tenant-alpha")
+>           cur.execute(
+                """
+                INSERT INTO hitl_cases (
+                    tenant_id, case_id, execution_arn, task_token_encrypted,
+                    case_status, priority, row_version
+                ) VALUES (
+                    'tenant-alpha', %s, 'arn:aws:states:us-east-1:123:exec:int1',
+                    %s, 'PENDING_REVIEW', 'P2', 1
+                );
+                """,
+                (case_id, b"tok-1"),
+            )
+
+tests\integration\test_hitl_internal_router.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff9250>
+query = "\n            INSERT INTO hitl_cases (\n                tenant_id, case_id, execution_arn, task_token_encrypted,\n   ...'arn:aws:states:us-east-1:123:exec:int1',\n                %s, 'PENDING_REVIEW', 'P2', 1\n            );\n            "
+params = ('5f6304e4-81ba-4ce0-a0ae-0daf7bcb3214', b'tok-1'), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.UndefinedColumn: column "execution_arn" of relation "hitl_cases" does not exist
+E           LINE 3:                 tenant_id, case_id, execution_arn, task_toke...
+E                                                       ^
+
+C:\Users\ctkar\anaconda3\Lib\site-packages\psycopg\cursor.py:117: UndefinedColumn
+__________ test_dual_control_maker_checker_and_return_to_maker_flow ___________
+
+app_conn = <psycopg.Connection [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff68a0>
+
+    def test_dual_control_maker_checker_and_return_to_maker_flow(app_conn):
+        case_id = str(uuid.uuid4())
+        with app_conn.cursor() as cur:
+            set_tenant_context(cur, "tenant-alpha")
+>           cur.execute(
+                """
+                INSERT INTO hitl_cases (
+                    tenant_id, case_id, execution_arn, task_token_encrypted,
+                    case_status, priority, requires_dual_control, claimed_by,
+                    claim_expires_at, row_version
+                ) VALUES (
+                    'tenant-alpha', %s, 'arn:aws:states:us-east-1:123:exec:int2',
+                    %s, 'IN_REVIEW', 'P1', TRUE, 'maker-1',
+                    NOW() + INTERVAL '30 minutes', 2
+                );
+                """,
+                (case_id, b"tok-2"),
+            )
+
+tests\integration\test_hitl_internal_router.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [INERROR] (host=localhost user=hermes_test_runner database=hermes_test_fresh) at 0x2bedcff9b50>
+query = "\n            INSERT INTO hitl_cases (\n                tenant_id, case_id, execution_arn, task_token_encrypted,\n   ...s, 'IN_REVIEW', 'P1', TRUE, 'maker-1',\n                NOW() + INTERVAL '30 minutes', 2\n            );\n            "
+params = ('7541e388-aa02-40ea-a68e-6cc14bff20c2', b'tok-2'), prepare = None
+binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.UndefinedColumn: column "execution_arn" of relation "hitl_cases" does not exist
+E           LINE 3:                 tenant_id, case_id, execution_arn, task_toke...
+E                                                       ^
+
+C:\Users\ctkar\anaconda3\Lib\site-packages\psycopg\cursor.py:117: UndefinedColumn
+============================== warnings summary ===============================
+..\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ctkar\anaconda3\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/security/test_rls_tenant_and_sar_isolation.py::test_cross_tenant_hitl_isolation_and_fail_closed
+FAILED tests/security/test_rls_tenant_and_sar_isolation.py::test_sar_restrictive_policy_blocks_non_bsa_and_direct_partition
+FAILED tests/integration/test_hitl_internal_router.py::test_atomic_claim_and_release_lifecycle
+FAILED tests/integration/test_hitl_internal_router.py::test_dual_control_maker_checker_and_return_to_maker_flow
+============= 4 failed, 19 passed, 1 warning in 549.34s (0:09:09) =============
