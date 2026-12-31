@@ -296,3 +296,54 @@ def test_forged_actor_id_invalidates_proof(app_conn):
         cur.execute("SELECT COUNT(*) FROM hitl_cases WHERE case_id = %s;", (case_id,))
         assert cur.fetchone()[0] == 0
 
+def test_all_tenant_tables_reject_unverified_set_local(app_conn):
+    """Test 8/8: Forging app.current_tenant_id via set_config fails closed across decision_outbox, pii_token_vault, and checkpoints."""
+    with app_conn.cursor() as cur:
+        bind_tenant_context(cur, "tenant-alpha", is_sar_authorized=False)
+        req_id = _insert_outbox(cur, tenant_id="tenant-alpha")
+        tok_id = str(uuid.uuid4())
+        cur.execute(
+            """
+            INSERT INTO pii_token_vault (
+                token_id, tenant_id, subject_id, wrapped_subject_dek, ciphertext_payload, expires_at
+            ) VALUES (%s, 'tenant-alpha', 'subj-1', %s, %s, NOW() + INTERVAL '1 day');
+            """,
+            (tok_id, b"dek", b"cipher"),
+        )
+        cur.execute(
+            """
+            INSERT INTO checkpoints (
+                tenant_id, thread_id, checkpoint_ns, checkpoint_id, checkpoint
+            ) VALUES ('tenant-alpha', 'thread-1', '', 'cp-1', '{"ok": true}'::jsonb);
+            """
+        )
+        cur.execute("SELECT COUNT(*) FROM decision_outbox WHERE request_id = %s;", (req_id,))
+        assert cur.fetchone()[0] == 1
+        cur.execute("SELECT COUNT(*) FROM pii_token_vault WHERE token_id = %s;", (tok_id,))
+        assert cur.fetchone()[0] == 1
+        cur.execute("SELECT COUNT(*) FROM checkpoints WHERE thread_id = 'thread-1';")
+        assert cur.fetchone()[0] == 1
+
+    app_conn.commit()
+    try:
+        with app_conn.cursor() as cur:
+            # Spoof tenant-alpha via raw set_config without hermes_bind_session_context()
+            cur.execute("SELECT set_config('app.current_tenant_id', 'tenant-alpha', true);")
+            cur.execute("SELECT set_config('app.ctx_verified', 'true', true);")
+
+            cur.execute("SELECT COUNT(*) FROM decision_outbox WHERE request_id = %s;", (req_id,))
+            assert cur.fetchone()[0] == 0
+
+            cur.execute("SELECT COUNT(*) FROM pii_token_vault WHERE token_id = %s;", (tok_id,))
+            assert cur.fetchone()[0] == 0
+
+            cur.execute("SELECT COUNT(*) FROM checkpoints WHERE thread_id = 'thread-1';")
+            assert cur.fetchone()[0] == 0
+    finally:
+        app_conn.rollback()
+        from tests.conftest import ADMIN_DSN, FRESH_DB_NAME, _build_dsn
+        with psycopg.connect(_build_dsn(ADMIN_DSN, FRESH_DB_NAME), autocommit=True) as admin_conn:
+            with admin_conn.cursor() as cur:
+                cur.execute("DELETE FROM checkpoints WHERE thread_id = 'thread-1';")
+                cur.execute("DELETE FROM pii_token_vault WHERE token_id = %s;", (tok_id,))
+                cur.execute("DELETE FROM decision_outbox WHERE request_id = %s;", (req_id,))

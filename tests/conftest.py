@@ -10,6 +10,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MIGRATION_01 = REPO_ROOT / "migrations" / "001_baseline_schema.sql"
 MIGRATION_002 = REPO_ROOT / "migrations" / "002_cr1_extensions.sql"
+MIGRATION_003 = REPO_ROOT / "migrations" / "003_signed_tenant_context.sql"
 
 ADMIN_DSN = os.getenv(
     "HERMES_TEST_ADMIN_DSN",
@@ -122,6 +123,7 @@ def app_dsn():
 
             cur.execute(MIGRATION_01.read_text(encoding="utf-8"))
             cur.execute(MIGRATION_002.read_text(encoding="utf-8"))
+            cur.execute(MIGRATION_003.read_text(encoding="utf-8"))
 
             # Seed active test HMAC key for hermes_bind_session_context()
             cur.execute(

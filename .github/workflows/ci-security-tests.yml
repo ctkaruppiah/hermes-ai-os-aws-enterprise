@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:0.8.2-pg16
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -40,4 +40,4 @@ jobs:
         env:
           HERMES_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/hermes_test
         run: |
-          pytest -v tests/
+          python -m pytest -v tests/
