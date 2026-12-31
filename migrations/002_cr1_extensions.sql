@@ -159,7 +159,6 @@ $$;
 ALTER FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) OWNER TO hermes_ctx_binder_owner;
 REVOKE ALL ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) TO hermes_app_role;
-GRANT EXECUTE ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) TO hermes_token_wipe_owner;
 
 -- 1. hitl_cases: <=15m task-token wipe, case_status enum (incl. TIMED_OUT),
 --    active_execution_id re-dispatch safety (GAP-03), dual-control, SAR RLS & claim TTL
@@ -447,6 +446,7 @@ BEGIN
 END $$;
 
 GRANT USAGE ON SCHEMA public TO hermes_token_wipe_owner;
+GRANT EXECUTE ON FUNCTION hermes_verify_rls_context(TEXT, BOOLEAN) TO hermes_token_wipe_owner;
 GRANT SELECT ON hitl_cases TO hermes_token_wipe_owner;
 GRANT UPDATE (task_token_encrypted, token_wiped_at) ON hitl_cases TO hermes_token_wipe_owner;
 

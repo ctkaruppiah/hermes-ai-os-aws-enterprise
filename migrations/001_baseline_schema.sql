@@ -1,3 +1,10 @@
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'hermes_app_role') THEN
+        CREATE ROLE hermes_app_role NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+    END IF;
+END $$;
+
 -- MIGRATION 001: Baseline Schema (from PRD v1.0.7 section 5.1)
 BEGIN;
 
