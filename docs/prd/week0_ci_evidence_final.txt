@@ -47,17 +47,17 @@ tests/integration/test_hitl_internal_router.py::test_dual_control_maker_checker_
     from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 32 passed, 1 warning in 1.68s ========================
+======================== 32 passed, 1 warning in 2.02s ========================
  
 === COMMIT ID === 
-0b3beb94a3cfcb8b98642cc4588b7262767c6fcb
+23a5ae0dc5c553122e13bed514dafb2564f8f56d
  
 === MIGRATION SHA-256 HASHES (LF) === 
 SHA256 hash of migrations\001_baseline_schema.sql:
-7ecce8b52e6e7eb6975e294cd4216f15958a5dcf881dfaab680fa45d3e4d1e3c
+431568a6d670bec433cb69214d218127b537d4dcd838c2f3555ae6ddbb80cae3
 CertUtil: -hashfile command completed successfully.
 SHA256 hash of migrations\002_cr1_extensions.sql:
-8fe59cfc9200ecedbfb3553c6474817fa0b64b539abb743ed5745da7da7e7cfb
+acce9be149ca90954dad9b56073f98b3a9b0f776b3d6908f0b71136c0ed9185f
 CertUtil: -hashfile command completed successfully.
 SHA256 hash of migrations\003_signed_tenant_context.sql:
 594b48605751d9169de6649a83a9ee49e16a645eb1b1b76e729f45dff5a0ee3c
