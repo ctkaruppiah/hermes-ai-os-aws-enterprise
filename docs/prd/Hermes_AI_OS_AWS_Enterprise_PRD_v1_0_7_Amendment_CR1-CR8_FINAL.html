@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes AI OS — AWS Enterprise PRD v1.0.7 (Normative Amendment &amp; CR-1..CR-8 Ratification)</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --accent-navy: #0f172a;
+      --accent-blue: #1d4ed8;
+      --badge-crit-bg: #fee2e2;
+      --badge-crit-fg: #991b1b;
+      --badge-high-bg: #fef3c7;
+      --badge-high-fg: #92400e;
+      --badge-med-bg: #e0f2fe;
+      --badge-med-fg: #075985;
+      --badge-low-bg: #f1f5f9;
+      --badge-low-fg: #334155;
+      --code-bg: #0f172a;
+      --code-fg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+      padding: 32px 20px;
+    }
+      .header-banner {
+    background: #0d1626;
+    color: #ffffff;
+    padding: 24px 28px;
+    border-top: 4px solid #3b82f6;
+    border-bottom: 3px solid #3b82f6;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .header-banner .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .header-banner h1 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    margin: 0 0 10px 0;
+  }
+  .header-banner .gold-sub {
+    color: #fbbf24;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0 0 6px 0;
+  }
+  .header-banner p {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-style: italic;
+    margin: 0;
+  }
+
+    .header-banner p { margin: 0; font-size: 14px; color: #e2e8f0; }
+     .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .meta-item {
+    padding: 16px 14px;
+    text-align: center;
+    border-right: 1px solid #e2e8f0;
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-item strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .meta-item.c-blue { background: #eff6ff; border-top: 4px solid #2563eb; }
+  .meta-item.c-blue strong { color: #1d4ed8; }
+  .meta-item.c-green { background: #ecfdf5; border-top: 4px solid #059669; }
+  .meta-item.c-green strong { color: #047857; }
+  .meta-item.c-amber { background: #fffbeb; border-top: 4px solid #d97706; }
+  .meta-item.c-amber strong { color: #b45309; }
+  .meta-item.c-purple { background: #f5f3ff; border-top: 4px solid #7c3aed; }
+  .meta-item.c-purple strong { color: #6d28d9; }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-navy);
+      border-bottom: 2px solid var(--accent-blue);
+      padding-bottom: 8px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+    h3 { font-size: 16px; font-weight: 700; color: #1e293b; margin-top: 28px; margin-bottom: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0 24px 0;
+      border: 1px solid var(--border-light);
+    }
+    th {
+      background-color: var(--accent-navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #334155;
+      font-weight: 600;
+    }
+    td { padding: 10px 12px; border: 1px solid var(--border-light); vertical-align: top; }
+    tr:nth-child(even) td { background-color: #f8fafc; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-crit { background: var(--badge-crit-bg); color: var(--badge-crit-fg); }
+    .b-high { background: var(--badge-high-bg); color: var(--badge-high-fg); }
+    .b-med  { background: var(--badge-med-bg);  color: var(--badge-med-fg); }
+    .b-low  { background: var(--badge-low-bg);  color: var(--badge-low-fg); }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent-blue);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .callout-warn {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .delta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 18px 0; }
+    .delta-box { border: 1px solid var(--border-light); border-radius: 6px; padding: 12px 14px; font-size: 13px; }
+    .delta-before { background: #fffbeb; border-top: 3px solid #d97706; }
+    .delta-after  { background: #eff6ff; border-top: 3px solid #1d4ed8; }
+    .delta-impact { background: #ecfdf5; border-top: 3px solid #059669; }
+    .delta-box strong.label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 16px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 12px 0 22px 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    pre code { background: transparent; padding: 0; color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <div class="header-banner">
+    <div class="eyebrow">Enterprise Governance &amp; Architecture Baseline &bull; Sandbox Security Verified 32/32 (Dec 31, 2026)</div>
+    <h1>Hermes AI OS &mdash; AWS Enterprise PRD v1.0.7 (Normative Amendment)</h1>
+    <p>Normative Amendment to PRD v1.0.6 (Reconciled via Implementation Detail Plan Rev 1.8) &mdash; Closing CR-1 through CR-8 &bull; Verified 32/32 on PG 16.14 + pgvector 0.8.2 (Run 52914020250)</p>
+  </div>
+
+   <div class="meta-grid">
+    <div class="meta-item c-blue"><strong>Document Version</strong>v1.0.7 (Technical Design Baseline &mdash; Sandbox Security Verified 32/32; Pending HGD-01..HGD-13)</div>
+    <div class="meta-item c-green"><strong>Base Document</strong>Amends PRD v1.0.6 (Prior Approved Baseline Retained Until Tier 3 Ratification)</div>
+    <div class="meta-item c-amber"><strong>Implementation Plan Alignment</strong>Reconciled with Implementation Detail Plan Rev 1.8 &amp; Migrations 001&ndash;003</div>
+    <div class="meta-item c-purple"><strong>Three-Tier Status Separation</strong>&bull; Tier 1 Sandbox Security: Complete (32/32) <br> &bull; Tier 2 Load/Arch: Pending (Weeks 1&ndash;16)<br> &bull; Tier 3 Governance: Pending (HGD-01..13)</div>
+  </div>
+
+
+
+    <div class="callout-warn">
+      <strong>Governance, Scope &amp; Unified Migration Approval Sequence:</strong> This document <strong>amends</strong> <code>PRD v1.0.6</code> across all <strong>30 impacted sections</strong>: <code>§1.1.1</code>, <code>§1.8</code>,<code>§2.2</code>, <code>§2.4.2</code>, <code>§2.6</code>,<code>§2.8.1</code>, <code>§3.1</code>, <code>§3.2.1</code>, <code>§3.7.1</code>, <code>§3.8.1</code>, <code>§4.2</code>,  <code>§5.1</code>, <code>§6.2.2</code>, <code>§6.5.1</code>, <code>§7.1</code>, <code>§7.3 (SEV-3)</code>, <code>§8.2</code>, <code>§8.5</code>, <code>§9.1</code>, <code>§10.2</code>, <code>§11.1</code>, <code>§12.3</code>, <code>§13.1</code>,<code>§13.4</code>,<code>§14</code>,<code>§15</code>, <code>§15.4.1</code>, <code>§15.4.2</code>, <code>§16</code> and <code>§17</code>; all unmodified sections of <code>PRD v1.0.6</code> remain in full force.<br/><br/>
+          <strong>Single Mandatory Execution Sequence &amp; Three-Tier Status Separation:</strong> (1) <code>migrations/001_baseline_schema.sql</code> (SHA-256: <code>431568a6d670bec433cb69214d218127b537d4dcd838c2f3555ae6ddbb80cae3</code>), (2) <code>migrations/002_cr1_extensions.sql</code> (SHA-256: <code>acce9be149ca90954dad9b56073f98b3a9b0f776b3d6908f0b71136c0ed9185f</code>), and (3) <code>migrations/003_signed_tenant_context.sql</code> (SHA-256: <code>594b48605751d9169de6649a83a9ee49e16a645eb1b1b76e729f45dff5a0ee3c</code>) have completed <strong>Tier 1 Sandbox Security Verification (32/32 passed)</strong> on PostgreSQL 16.14 + pgvector 0.8.2 (local <code>2.02s</code> + GitHub Actions CI <code>0.57s</code>, Run <code>52914020250</code>; logged in <code>docs/prd/week0_ci_evidence_final.txt</code>). <strong>Tier 2 Complete Architecture &amp; Load Verification</strong> remains <strong>Pending (Weeks 1&ndash;16)</strong>, and <strong>Tier 3 Formal Enterprise Governance Ratification</strong> remains <strong>Pending (<code>HGD-01..HGD-13</code>)</strong>. Production Terraform apply (including S3 Object Lock COMPLIANCE mode gated by <code>D-6</code>) remains strictly blocked until Tier 2 &amp; Tier 3 gates close.
+
+    </div>
+
+    <h2>1. §17 Document Control — Table 17-E: v1.0.7 Reconciliation Change Log (Before / After / Impact)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 6%;">CR</th>
+          <th style="width: 8%;">Priority</th>
+          <th style="width: 14%;">Amended Section(s)</th>
+          <th style="width: 20%;">What Was There Initially (PRD v1.0.6)</th>
+          <th style="width: 22%;">What Is Being Done (v1.0.7 Amendment)</th>
+          <th style="width: 16%;">Architectural &amp; Compliance Impact</th>
+          <th style="width: 14%;">Required Approvers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CR-1</strong></td>
+          <td><span class="badge b-crit">Critical</span></td>
+          <td>§5.1, §2.4.2, §2.8.1, §6.2.2, §6.5.1, §8.2, §8.5</td>
+          <td><code>task_token_encrypted</code> is <code>BYTEA NOT NULL</code>; lacks DB-level SAR <code>RESTRICTIVE</code> RLS, DB dual-control constraint, <code>escalation_seq</code>, <code>legal_hold</code> delete trigger, <code>hermes_app_role</code> grants, and custom tenant-scoped LangGraph PKs; no DB enforcement of legal hold, audit immutability or SAR-safe token wipe.</td>
+          <td>Preserves §5.1 DDL verbatim as <code>001_baseline_schema.sql</code>; Specifies and technically reconciles PostgreSQL 16-verified <code>migrations/002_cr1_extensions.sql</code> with <code>RESTRICTIVE</code> SAR RLS, <code>requires_dual_control</code> constraint, <code>UNIQUE (tenant_id, request_id, escalation_seq)</code>, <code>legal_hold</code> delete/release guards, sealed-receipt guard, SAR-safe <code>fn_wipe_terminal_hitl_tokens()</code>, <code>hermes_app_role</code> (<code>NOBYPASSRLS</code>), custom <code>TenantAwarePostgresSaver</code> composite PKs <code>(tenant_id, thread_id, ...)</code>, <code>endpoint_id</code> PK + <code>UNIQUE (tenant_id, endpoint_id)</code> on <code>tenant_callbacks</code>, and <code>threshold_applied JSONB</code>; verified by the Migration 002 security suite on PostgreSQL 16.</td>
+          <td>Eliminates cross-tenant PK collisions on LangGraph threads, guarantees SAR cases still get their task token wiped within 15 minutes, preserves §8.5 callback lookup by <code>endpoint_id</code>, and enforces SAR/dual-control/legal-hold rules in PostgreSQL 16.</td>
+          <td>Principal AI PM + Cloud Architect + <strong>CISO</strong> + <strong>BSA/AML Officer</strong></td>
+        </tr>
+        <tr>
+          <td><strong>CR-2</strong></td>
+          <td><span class="badge b-high">High</span></td>
+          <td>§6.1 (Table 6.1-A), §1.1.1, §1.3, §3.2.1, §3.2.2, §3.8.1, §7.3, §10.3, §13.1</td>
+          <td>Table 6.1-A lists only 6 VPC Interface Endpoints across 2 AZs, omitting 14 required endpoints (including <code>sync-states</code>, <code>lambda</code>, and <code>execute-api</code>) + S3 Gateway Endpoint; quotes an unverified $240/mo PrivateLink figure.</td>
+          <td>Expands Table 6.1-A to all <strong>20 Mandatory Interface Endpoints &times; 2 AZs (40 endpoint-AZs)</strong> + S3 Gateway Endpoint ($0/hr) (plus optional <code>bedrock</code> control-plane and <code>rolesanywhere</code> endpoints only if used); re-derives endpoint-hour baseline at <strong>$292.00/mo</strong> ($321.20/mo with both optional endpoints) and mandates full re-derivation of the $2,350/mo fixed floor across all 8 cost sections under FinOps Gate <code>C-9</code>.</td>
+          <td>Prevents zero-IGW VPC runtime failures for Bedrock Guardrail/control-plane calls (<code>bedrock</code>), Synchronous Express Workflows (<code>sync-states</code>), Lambda invocation, and Private API Gateway while grounding FinOps budgets in explicit AWS pricing math.</td>
+          <td>Cloud Architect + FinOps Lead</td>
+        </tr>
+        <tr>
+          <td><strong>CR-3</strong></td>
+          <td><span class="badge b-high">High</span></td>
+          <td>§8.6 (New), §2.4.2, §8.5</td>
+          <td>Omits the internal Portal-to-Gateway REST contract, assumes Cognito Hosted UI inside a zero-IGW VPC, and leaves <code>202 Accepted</code> vs. <code>200 OK</code> decision codes, Checker <code>/release</code> behavior, and Auditor Read-Only RBAC unspecified.</td>
+          <td>Adds §8.6 specifying 7 internal routes under <code>/v1/internal/hitl/cases</code> behind Internal ALB + Private Corporate IdP (OIDC/SAML 2.0 + Hardware MFA); enforces DB+API SAR 404 isolation, active-claimant <code>/rehydrate</code>, <code>202 Accepted</code> on dual-control Maker submit vs. <code>200 OK</code> on final disposition, Checker <code>/release</code> preserving <code>PENDING_CHECKER</code>, and Auditor Read-Only (<code>GET</code>-only / <code>403</code> on <code>POST</code>).</td>
+          <td>Eliminates internet-egress dependency for investigator login, prevents state corruption during Checker review or SLA escalation, and enforces four-role portal RBAC.</td>
+          <td>Principal AI PM + Lead SA + <strong>CISO</strong> + <strong>BSA/AML Officer</strong></td>
+        </tr>
+        <tr>
+          <td><strong>CR-4</strong></td>
+          <td><span class="badge b-med">Medium</span></td>
+          <td>§3.6, §3.6.2, §7.1 (Table 7.1-A), §10</td>
+          <td>Contains conflicting canary ladders across §3.6, §7.1, and §10 (<code>5&rarr;25&rarr;100</code>, <code>20&rarr;50&rarr;100</code>, and <code>10&rarr;50&rarr;100</code>) and lacks explicit 24h minimum dwell times per stage in §3.6.2.</td>
+          <td>Standardizes all passages on a single mandatory ladder: agreed 4-stage technical progression (<strong>10% &rarr; 25% &rarr; 50% &rarr; 100%</strong>) with <strong>[Proposed: 24h minimum dwell per partial stage / 72h total canary soak]</strong> pending Week 0 sign-off, bound to automated AWS AppConfig rollback on all 5 <strong>Table 7.1-A</strong> breach thresholds (including <strong>450 ms</strong> Profile A and <strong>2.5 s</strong> Profile B P95 latency limits).
+          </td>
+          <td>Eliminates release-runbook ambiguity and guarantees 72 hours of statistical telemetry before full production traffic cutover.</td>
+          <td>AI Platform Lead + MRM Lead</td>
+        </tr>
+        <tr>
+          <td><strong>CR-5</strong></td>
+          <td><span class="badge b-high">High</span></td>
+          <td>§10.1 (Tables 10.1-A/B, Chart 10-A), §10.2 (Table 10.2-A)</td>
+          <td>Table 10.1-A schedules L9, L10, and L18 in Phase 3 (Weeks 7–12), contradicting Table 10.2-A (Week 6 sandbox smoke test, Weeks 7–8 Dark Shadow mirroring, Week 8 MRM validation).</td>
+          <td>Pulls <strong>L8 (Asynchronous Durable Workflow / Step Functions)</strong> &amp; <strong>L15 (Sandboxed Tool Execution)</strong> into Weeks 4–5 and <strong>L9 (Bounded LangGraph)</strong>, <strong>L10 (OPA 3-Turn Governor)</strong>, and <strong>L18 (Tiered Grounding Gate)</strong> core build completion into Weeks 5–6; updates Phase 3 narrative, Table 10.1-B (9-phase baseline priority overlay), and Chart 10-A Gantt (adding Week 8 MRM Gate).</td>
+          <td>Protects the critical path so Week 6 sandbox smoke testing, Weeks 7–8 Dark Shadow replay, and Week 8 MRM validation proceed on time without schedule slip.</td>
+          <td>Principal AI PM + MRM Lead</td>
+        </tr>
+        <tr>
+          <td><strong>CR-6</strong></td>
+          <td><span class="badge b-low">Low</span></td>
+          <td>§5.1 (Acceptance Criteria)</td>
+          <td>References obsolete table names (<code>hermes_audit_ledger</code>, <code>hermes_case_state</code>, <code>hermes_hitl_queue</code>) in the §5.1 Acceptance Criteria callout.</td>
+          <td>Replaces legacy names with canonical DDL names across all <strong>9 RLS-enforced parent tables</strong> plus explicit RLS enforcement on <code>hitl_cases_default</code> and <code>compliance_knowledge_chunks_default</code>.</td>
+          <td>Aligns automated CI security verification checks and audit documentation 1-for-1 with deployed PostgreSQL objects.</td>
+          <td>Cloud Architect</td>
+        </tr>
+        <tr>
+          <td><strong>CR-7</strong></td>
+          <td><span class="badge b-low">Low</span></td>
+          <td>§15</td>
+          <td>Omits <code>docs/adr/</code>, <code>migrations/001_baseline_schema.sql</code>, <code>migrations/002_cr1_extensions.sql</code>, <code>tests/</code>, and separated HITL services from the §15 monorepo layout.</td>
+          <td>Merges v1.0.7 governance artifacts directly into Implementation Detail Plan Rev 1.8 p. 8's canonical monorepo tree (retaining all 6 services, <code>golden_aml_kyc_1500.jsonl</code>, <code>ADR-01..10</code>, and adding <code>tests/</code>).</td>
+          <td>Preserves every existing CI evaluation, Terraform, and service path while adding explicit governance folders and test suites.</td>
+          <td>Cloud Architect + Principal AI PM</td>
+        </tr>
+              <tr>
+        <td><strong>CR-8</strong></td>
+        <td><span style="display:inline-block; padding:2px 8px; border-radius:999px; background:#FEF3C7; color:#92400E; font-weight:700; font-size:11px;">HIGH</span></td>
+        <td>§1.8, §2.2 (L6), §13.4 (D-10), §14, §15.1–§15.4.2, §16, ADR-10</td>
+        <td>PRD §15.3 &amp; ADR-10 introduced AI-DLC, SDD, MCP/A2A, Jev, and Nightly Red-Teaming without normative §15.4–§15.4.2 fail-closed behavioral contracts, canonical <code>REQ-*</code> catalogue, agent identity tokens, FinOps ceilings, or monorepo workflow paths.</td>
+        <td>Codifies normative §15.4–§15.4.2 specifications: (1) 7-step SDD lifecycle &amp; canonical <code>REQ-SEC-001@v1.0</code>..<code>REQ-AIDLC-008@v1.0</code> catalogue in <code>policies/mcp/traceability_manifest.yaml</code>; (2) 8-claim signed Agent Identity &amp; Delegation Trust Registry (TTL &le; 5 min, single-use <code>jti</code>, &le; 60s revocation, hop &le; 3) in <code>policies/mcp/mcp_a2a_tool_allowlist.yaml</code>; (3) 7-state Jev CI fail-closed decision matrix, Principal Architect + CISO WORM override, &amp; weekly calibration/drift spec in <code>factory_supervisor/jev_ci_supervisor.py</code> (runtime gated on <strong>Gate D-10</strong>); (4) 6-stage AI-DLC artifact lifecycle with SLSA/cosign provenance, SBOM, &amp; separate FinOps caps (<strong>120K tokens/story</strong>, <strong>8K tokens/PR</strong>, <strong>$450/mo</strong> aggregate); (5) 19-layer nightly red-team workflow (<code>02:00 UTC</code> <code>nightly-adversarial-redteam.yaml</code>), 7-stage vulnerability lifecycle (24h P0 / 72h P1 SLA), &amp; CISO + passing regression unfreeze gate; and (6) 10-point WORM Evidence Plane in <code>factory_supervisor/schemas.py</code>.</td>
+        <td><strong>Zero-Egress, Fail-Closed &amp; Auditable Supply Chain:</strong> Preserves pure in-VPC ONNX runtime (ADR-03) while gating live Jev routing behind Gate D-10, enforcing automatic Stage &rarr; Prod freeze on red-team escape, and binding every release to a 10-point S3 WORM evidence chain <code>(design-specified in docs/prd/week0_cr8_ci_evidence_2026-12-23.txt; Not Yet Evidenced — pending Phase 1 CI execution)</code>.</td>
+        <td>Principal AI PM + Cloud Architect + <strong>CISO</strong> + MRM Lead</td>
+      </tr>
+      </tbody>
+    </table>
+    <h2>2. Detailed Normative Specifications (Before / After / Impact)</h2>
+
+    <h3>CR-1: PostgreSQL 16-Hardened Extension DDL &amp; Full RLS Closure (<code>migrations/002_cr1_extensions.sql</code>)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §5.1)</strong>
+        • <code>task_token_encrypted</code> was declared <code>BYTEA NOT NULL</code>, blocking the &le;15m cryptographic wipe.<br/>
+        • Lacked DB-level SAR <code>RESTRICTIVE</code> RLS, DB dual-control constraint (including <code>ESCALATED_SLA</code> cases), <code>escalation_seq</code>, <code>legal_hold</code> delete trigger, and <code>hermes_app_role</code> grants, and SAR-safe token wipe.<br/>
+        • LangGraph checkpointer tables lacked <code>tenant_id</code> in their primary keys, risking cross-tenant PK collisions if two tenants reuse a <code>thread_id</code>.<br/>
+        • No database guard stopped the application role from releasing a legal hold, overwriting a sealed receipt, deleting audit-bearing rows, or clearing SAR / dual-control flags; <code>tenant_callbacks</code> PK lacked standalone <code>endpoint_id</code> lookup parity with §8.5.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Preserves §5.1 DDL verbatim as <code>migrations/001_baseline_schema.sql</code>.<br/>
+        • Specifies and technically reconciles the PostgreSQL 16-tested <code>migrations/002_cr1_extensions.sql</code> with <code>VARCHAR(64)</code> <code>tenant_id</code>, fail-closed <code>NULLIF(..., '')</code> <code>FOR ALL</code> RLS, and a <code>RESTRICTIVE</code> DB SAR policy on <code>hitl_cases</code> + partitions.<br/>
+        • Enforces dual-control completion across both <code>DISPOSITIONED</code> and escalated dual-control cases, adds <code>UNIQUE (tenant_id, request_id, escalation_seq)</code>, blocks <code>legal_hold</code> release and sealed-receipt edits for the application role, removes its <code>DELETE</code> on audit-bearing tables, sets <code>endpoint_id UUID PRIMARY KEY</code> + <code>UNIQUE (tenant_id, endpoint_id)</code> on <code>tenant_callbacks</code>, and restores <code>tenant_id</code> into LangGraph composite primary keys via <code>TenantAwarePostgresSaver</code>.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>Zero Cross-Tenant Collisions:</strong> Including <code>tenant_id</code> in LangGraph composite primary keys guarantees isolated checkpoint storage even when tenants submit identical <code>thread_id</code> values.<br/>
+        • <strong>Schema &amp; API Parity:</strong> Supports §8.5 <code>PUT /v1/compliance/callbacks/{endpoint_id}</code> under <code>FORCE ROW LEVEL SECURITY</code>.
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Mandatory Implementation &amp; Audit Notes for CR-1:</strong><br/>
+      1. <strong>Custom Checkpointer Adapter (<code>TenantAwarePostgresSaver</code>):</strong> Pin <code>langgraph-checkpoint-postgres==3.3.0</code>. Tables are created only by Migration 002; the adapter listed after the SQL disables <code>setup()</code> and rewrites the four upstream <code>ON CONFLICT</code> targets to lead with <code>tenant_id</code>. <code>tenant_id</code> is filled by column default from <code>app.current_tenant_id</code>, so the same <code>thread_id</code> can exist for two tenants. Any upstream version bump requires re-running the adapter test.<br/>
+      2. <strong>Partitioning &amp; Direct-Access RLS:</strong> Migration 002 explicitly enables and forces RLS on <code>hitl_cases_default</code> and <code>compliance_knowledge_chunks_default</code> (including the <code>RESTRICTIVE</code> SAR policy on <code>hitl_cases_default</code>) and requires tenant onboarding automation to attach identical policies to every newly created <code>BY LIST (tenant_id)</code> partition.<br/>
+      3. <strong>&le;15-Minute Token-Wipe Worker &amp; SAR Cases:</strong> The sweep calls <code>SELECT fn_wipe_terminal_hitl_tokens()</code> once per tenant after <code>SET LOCAL app.current_tenant_id = '&lt;tenant_id&gt;'</code>. The function is <code>SECURITY DEFINER</code>, owned by <code>hermes_token_wipe_owner</code> (<code>NOBYPASSRLS</code>, column-level <code>UPDATE</code> on <code>task_token_encrypted</code> and <code>token_wiped_at</code> only) and sets <code>app.is_sar_authorized</code> internally, so SAR-restricted cases are wiped without giving the sweeper SAR read access. It wipes DISPOSITIONED or CANCELLED cases older than 1 minute (proposed grace so the callback Lambda can read the token first). Alert on any terminal case whose token is still present after 15 minutes.<br/>
+      4. <strong>Integrity Guards &amp; Grants:</strong> <code>hermes_app_role</code> has no <code>DELETE</code> on <code>decision_outbox</code>, <code>hitl_cases</code> or <code>tenant_callbacks</code>; <code>legal_hold</code> can be released only by a non-application break-glass DBA role; <code>requires_dual_control</code> and <code>is_sar_restricted</code> cannot be cleared once set; SEALED receipts cannot be edited. New tenant partitions must receive the same RLS policies.<br/>
+      5. <strong>Freeze Evidence:</strong> Migrations 001, 002 then 003 applied cleanly to an empty PostgreSQL 16 database (pgvector >= 0.8.2 (CVE-2026-3172 patched, with active SET LOCAL hnsw.iterative_scan = relaxed_order; in filtered retrieval transactions for >= 98% recall)), and the security suite passed: dual-control completion, SAR visibility and write isolation, duplicate escalation rejected, legal-hold delete and release blocked, sealed-receipt and flag guards, audit-row delete denied, enum and HTTPS checks, SAR-case token wipe, cross-tenant partition isolation, and a LangGraph round trip with identical thread IDs for two tenants. Re-run in CI as a Week 0 gate (<code>tests/security/</code>).
+    </div>
+    <pre><code>-- ============================================================================
+-- MIGRATION 002 (CR-1): PostgreSQL 16-Hardened Operational Extensions &amp; RLS
+-- Governance Gate: Disposable synthetic sandbox verification prior to Week 0
+--                  sign-off; shared staging/prod blocked until PRD v1.0.7.
+-- ============================================================================
+BEGIN;
+-- 0. Enforce minimum pgvector &gt;= 0.8.2 (CVE-2026-3172 &amp; hnsw.iterative_scan)
+DO $$
+DECLARE
+    v_ver text;
+    v_parts int[];
+BEGIN
+    SELECT extversion INTO v_ver FROM pg_extension WHERE extname = 'vector';
+    IF v_ver IS NULL THEN
+        RAISE EXCEPTION 'pgvector extension is not installed';
+    END IF;
+    v_parts := string_to_array(split_part(v_ver, '-', 1), '.')::int[];
+    IF (v_parts[1], COALESCE(v_parts[2], 0), COALESCE(v_parts[3], 0)) &lt; (0, 8, 2) THEN
+        RAISE EXCEPTION 'pgvector &gt;= 0.8.2 required (found %)', v_ver;
+    END IF;
+END $$;
+
+-- 1. hitl_cases: &lt;=15m task-token wipe, case_status enum, escalation lineage,
+--    dual-control completion constraint (incl. escalated cases), SAR RLS &amp; claim TTL
+ALTER TABLE hitl_cases ALTER COLUMN task_token_encrypted DROP NOT NULL;
+ALTER TABLE hitl_cases ADD COLUMN token_wiped_at TIMESTAMPTZ NULL;
+ALTER TABLE hitl_cases ADD COLUMN case_status VARCHAR(32) NOT NULL DEFAULT 'PENDING_REVIEW';
+ALTER TABLE hitl_cases ADD COLUMN parent_case_id UUID NULL;
+ALTER TABLE hitl_cases ADD COLUMN escalation_seq INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE hitl_cases ADD COLUMN row_version INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE hitl_cases ADD COLUMN priority VARCHAR(16) NOT NULL DEFAULT 'P2';
+ALTER TABLE hitl_cases ADD COLUMN sla_deadline_at TIMESTAMPTZ NULL;
+ALTER TABLE hitl_cases ADD COLUMN claimed_by VARCHAR(128) NULL;
+ALTER TABLE hitl_cases ADD COLUMN claim_expires_at TIMESTAMPTZ NULL;
+ALTER TABLE hitl_cases ADD COLUMN requires_dual_control BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE hitl_cases ADD COLUMN reason_code VARCHAR(64) NULL;
+ALTER TABLE hitl_cases ADD COLUMN review_notes_tokenized TEXT NULL;
+ALTER TABLE hitl_cases ADD COLUMN is_sar_restricted BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE hitl_cases ADD COLUMN worm_receipt_id VARCHAR(128) NULL;
+ALTER TABLE hitl_cases ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER TABLE hitl_cases ADD CONSTRAINT chk_hitl_case_status
+    CHECK (case_status IN (
+        'PENDING_REVIEW', 'IN_REVIEW', 'PENDING_CHECKER',
+        'ESCALATED_SLA', 'DISPOSITIONED', 'CANCELLED'
+    ));
+ALTER TABLE hitl_cases ADD CONSTRAINT uq_hitl_cases_escalation
+    UNIQUE (tenant_id, request_id, escalation_seq);
+ALTER TABLE hitl_cases ADD CONSTRAINT chk_maker_checker
+    CHECK (maker_id IS NULL OR checker_id IS NULL OR maker_id &lt;&gt; checker_id);
+
+-- DB-level dual-control enforcement: dual-control cases (including escalated cases)
+-- cannot reach DISPOSITIONED without both maker_id and checker_id populated
+ALTER TABLE hitl_cases ADD CONSTRAINT chk_dual_control_completion
+    CHECK (
+        case_status &lt;&gt; 'DISPOSITIONED'
+        OR NOT requires_dual_control
+        OR (maker_id IS NOT NULL AND checker_id IS NOT NULL)
+    );
+
+CREATE INDEX idx_hitl_cases_parent_case ON hitl_cases (tenant_id, parent_case_id);
+CREATE INDEX idx_hitl_cases_queue_status ON hitl_cases (tenant_id, case_status, priority, sla_deadline_at);
+
+-- RESTRICTIVE DB-level SAR policy on parent hitl_cases (requires app.is_sar_authorized = 'true')
+CREATE POLICY hitl_cases_sar_isolation ON hitl_cases
+    AS RESTRICTIVE FOR ALL
+    USING (
+        NOT is_sar_restricted
+        OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
+    )
+    WITH CHECK (
+        NOT is_sar_restricted
+        OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
+    );
+
+-- Enforce tenant + SAR RLS directly on default partitions
+ALTER TABLE hitl_cases_default ENABLE ROW LEVEL SECURITY;
+ALTER TABLE hitl_cases_default FORCE ROW LEVEL SECURITY;
+CREATE POLICY hitl_cases_default_tenant_isolation ON hitl_cases_default
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+CREATE POLICY hitl_cases_default_sar_isolation ON hitl_cases_default
+    AS RESTRICTIVE FOR ALL
+    USING (
+        NOT is_sar_restricted
+        OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
+    )
+    WITH CHECK (
+        NOT is_sar_restricted
+        OR COALESCE(current_setting('app.is_sar_authorized', true), 'false') = 'true'
+    );
+
+ALTER TABLE compliance_knowledge_chunks_default ENABLE ROW LEVEL SECURITY;
+ALTER TABLE compliance_knowledge_chunks_default FORCE ROW LEVEL SECURITY;
+CREATE POLICY compliance_chunks_default_tenant_isolation ON compliance_knowledge_chunks_default
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+-- 2. decision_outbox: Provisional audit receipt, explainability, and WORM linkage
+ALTER TABLE decision_outbox ADD COLUMN decision_id UUID NOT NULL DEFAULT gen_random_uuid();
+ALTER TABLE decision_outbox ADD COLUMN workload_profile VARCHAR(16) NULL
+    CHECK (workload_profile IN ('PROFILE_A','PROFILE_B','PROFILE_C'));
+ALTER TABLE decision_outbox ADD COLUMN status VARCHAR(32) NOT NULL DEFAULT 'PROVISIONAL';
+ALTER TABLE decision_outbox ADD COLUMN receipt_status VARCHAR(16) NOT NULL DEFAULT 'PROVISIONAL'
+    CHECK (receipt_status IN ('PROVISIONAL','SEALED'));
+ALTER TABLE decision_outbox ADD COLUMN disposition VARCHAR(32) NULL;
+ALTER TABLE decision_outbox ADD COLUMN reason_code VARCHAR(64) NULL;
+ALTER TABLE decision_outbox ADD COLUMN calibrated_risk_score NUMERIC(5,4) NULL;
+ALTER TABLE decision_outbox ADD COLUMN faithfulness_score NUMERIC(5,4) NULL;
+ALTER TABLE decision_outbox ADD COLUMN threshold_applied JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE decision_outbox ADD COLUMN governance_versions JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE decision_outbox ADD COLUMN explainability_trace JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE decision_outbox ADD COLUMN worm_receipt_id VARCHAR(128) NULL;
+ALTER TABLE decision_outbox ADD COLUMN merkle_root_uri VARCHAR(512) NULL;
+ALTER TABLE decision_outbox ADD COLUMN published_at TIMESTAMPTZ NULL;
+CREATE UNIQUE INDEX uq_decision_outbox_decision ON decision_outbox (tenant_id, decision_id);
+
+-- 3. pii_token_vault: Case linkage, BSA/SAR legal hold protection, and expiry index
+ALTER TABLE pii_token_vault ADD COLUMN case_id UUID NULL;
+ALTER TABLE pii_token_vault ADD COLUMN legal_hold BOOLEAN NOT NULL DEFAULT FALSE;
+CREATE INDEX idx_pii_vault_tenant_subject ON pii_token_vault (tenant_id, subject_id);
+CREATE INDEX idx_pii_vault_tenant_expires ON pii_token_vault (tenant_id, expires_at);
+CREATE INDEX idx_pii_vault_tenant_case ON pii_token_vault (tenant_id, case_id);
+
+CREATE OR REPLACE FUNCTION fn_block_pii_vault_legal_hold_delete() RETURNS TRIGGER AS $$
+BEGIN
+    IF OLD.legal_hold THEN
+        RAISE EXCEPTION 'Cannot delete pii_token_vault row under active BSA/SAR legal_hold (token_id=%)', OLD.token_id;
+    END IF;
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_pii_vault_prevent_legal_hold_delete
+    BEFORE DELETE ON pii_token_vault
+    FOR EACH ROW EXECUTE FUNCTION fn_block_pii_vault_legal_hold_delete();
+
+-- 4. Transactional Event Inbox (§2.8.1 Multi-Consumer Replay &amp; Sequence Protection)
+CREATE TABLE event_inbox (
+    tenant_id               VARCHAR(64) NOT NULL,
+    consumer_name           VARCHAR(64) NOT NULL,
+    event_id                VARCHAR(128) NOT NULL,
+    workflow_execution_id   VARCHAR(256) NULL,
+    event_seq               BIGINT NULL,
+    source_system           VARCHAR(64) NOT NULL,
+    payload_hash            CHAR(64) NOT NULL,
+    received_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    processed_at            TIMESTAMPTZ NULL,
+    PRIMARY KEY (tenant_id, consumer_name, event_id)
+);
+CREATE INDEX idx_event_inbox_wf_seq ON event_inbox (tenant_id, workflow_execution_id, event_seq);
+ALTER TABLE event_inbox ENABLE ROW LEVEL SECURITY;
+ALTER TABLE event_inbox FORCE ROW LEVEL SECURITY;
+CREATE POLICY event_inbox_tenant_isolation ON event_inbox
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+-- 5. Tenant Webhook Callback Registry (§8.5 Endpoint-ID Lookup + RLS Isolation)
+CREATE TABLE tenant_callbacks (
+    endpoint_id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id               VARCHAR(64) NOT NULL,
+    endpoint_url            VARCHAR(512) NOT NULL,
+    mtls_client_cert_id     VARCHAR(256) NOT NULL,
+    kms_signing_key_arn     VARCHAR(256) NOT NULL,
+    sar_authorized          BOOLEAN NOT NULL DEFAULT FALSE,
+    is_active               BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_tenant_callbacks_tenant_endpoint UNIQUE (tenant_id, endpoint_id),
+    CONSTRAINT chk_tenant_callbacks_https CHECK (endpoint_url ~* '^https://')
+);
+ALTER TABLE tenant_callbacks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tenant_callbacks FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_callbacks_tenant_isolation ON tenant_callbacks
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+-- 6. Tenant-Isolated LangGraph Checkpointer Tables (TenantAwarePostgresSaver)
+CREATE TABLE checkpoints (
+    tenant_id               VARCHAR(64) NOT NULL DEFAULT NULLIF(current_setting('app.current_tenant_id', true), ''),
+    thread_id               TEXT NOT NULL,
+    checkpoint_ns           TEXT NOT NULL DEFAULT '',
+    checkpoint_id           TEXT NOT NULL,
+    parent_checkpoint_id    TEXT NULL,
+    type                    TEXT NULL,
+    checkpoint              JSONB NOT NULL,
+    metadata                JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (tenant_id, thread_id, checkpoint_ns, checkpoint_id)
+);
+ALTER TABLE checkpoints ENABLE ROW LEVEL SECURITY;
+ALTER TABLE checkpoints FORCE ROW LEVEL SECURITY;
+CREATE POLICY checkpoints_tenant_isolation ON checkpoints
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+CREATE TABLE checkpoint_writes (
+    tenant_id               VARCHAR(64) NOT NULL DEFAULT NULLIF(current_setting('app.current_tenant_id', true), ''),
+    thread_id               TEXT NOT NULL,
+    checkpoint_ns           TEXT NOT NULL DEFAULT '',
+    checkpoint_id           TEXT NOT NULL,
+    task_id                 TEXT NOT NULL,
+    task_path               TEXT NOT NULL DEFAULT '',
+    idx                     INTEGER NOT NULL,
+    channel                 TEXT NOT NULL,
+    type                    TEXT NULL,
+    blob                    BYTEA NOT NULL,
+    PRIMARY KEY (tenant_id, thread_id, checkpoint_ns, checkpoint_id, task_id, idx)
+);
+ALTER TABLE checkpoint_writes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE checkpoint_writes FORCE ROW LEVEL SECURITY;
+CREATE POLICY checkpoint_writes_tenant_isolation ON checkpoint_writes
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+CREATE TABLE checkpoint_blobs (
+    tenant_id               VARCHAR(64) NOT NULL DEFAULT NULLIF(current_setting('app.current_tenant_id', true), ''),
+    thread_id               TEXT NOT NULL,
+    checkpoint_ns           TEXT NOT NULL DEFAULT '',
+    channel                 TEXT NOT NULL,
+    version                 TEXT NOT NULL,
+    type                    TEXT NOT NULL,
+    blob                    BYTEA NULL,
+    PRIMARY KEY (tenant_id, thread_id, checkpoint_ns, channel, version)
+);
+ALTER TABLE checkpoint_blobs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE checkpoint_blobs FORCE ROW LEVEL SECURITY;
+CREATE POLICY checkpoint_blobs_tenant_isolation ON checkpoint_blobs
+    FOR ALL USING (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''))
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), ''));
+
+-- 6b. Integrity guards: legal hold, SAR/dual-control flags and sealed receipts
+CREATE OR REPLACE FUNCTION fn_guard_pii_vault_legal_hold_release() RETURNS TRIGGER AS $$
+BEGIN
+    IF OLD.legal_hold AND NOT NEW.legal_hold AND pg_has_role(current_user, 'hermes_app_role', 'MEMBER') THEN
+        RAISE EXCEPTION 'legal_hold release on pii_token_vault requires the break-glass DBA path (token_id=%)', OLD.token_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_pii_vault_guard_legal_hold_release
+    BEFORE UPDATE OF legal_hold ON pii_token_vault
+    FOR EACH ROW EXECUTE FUNCTION fn_guard_pii_vault_legal_hold_release();
+
+CREATE OR REPLACE FUNCTION fn_guard_hitl_flags() RETURNS TRIGGER AS $$
+BEGIN
+    IF (OLD.requires_dual_control AND NOT NEW.requires_dual_control)
+       OR (OLD.is_sar_restricted AND NOT NEW.is_sar_restricted) THEN
+        RAISE EXCEPTION 'requires_dual_control / is_sar_restricted cannot be cleared once set (case_id=%)', OLD.case_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_hitl_guard_flags
+    BEFORE UPDATE ON hitl_cases
+    FOR EACH ROW EXECUTE FUNCTION fn_guard_hitl_flags();
+
+-- Start the wipe grace window when case_status changes
+CREATE OR REPLACE FUNCTION fn_touch_hitl_status() RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.case_status IS DISTINCT FROM OLD.case_status THEN
+        NEW.updated_at := NOW();
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_hitl_touch_status
+    BEFORE UPDATE ON hitl_cases
+    FOR EACH ROW EXECUTE FUNCTION fn_touch_hitl_status();
+
+CREATE OR REPLACE FUNCTION fn_guard_outbox_sealed() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'DELETE' AND OLD.receipt_status = 'SEALED' THEN
+        RAISE EXCEPTION 'Cannot DELETE SEALED decision_outbox row (request_id=%)', OLD.request_id
+            USING ERRCODE = 'P0001';
+    END IF;
+
+    IF TG_OP = 'UPDATE' AND OLD.receipt_status = 'SEALED'
+       AND NEW IS DISTINCT FROM OLD THEN
+        RAISE EXCEPTION 'SEALED decision_outbox row is immutable (request_id=%)', OLD.request_id
+            USING ERRCODE = 'P0001';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_outbox_guard_sealed
+    BEFORE UPDATE OR DELETE ON decision_outbox
+    FOR EACH ROW EXECUTE FUNCTION fn_guard_outbox_sealed();
+
+-- 7. Least-Privilege Non-Superuser Application Role (NOBYPASSRLS)
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'hermes_app_role') THEN
+        CREATE ROLE hermes_app_role NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+    ELSE
+        ALTER ROLE hermes_app_role NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+    END IF;
+END $$;
+
+GRANT USAGE ON SCHEMA public TO hermes_app_role;
+GRANT SELECT, INSERT, UPDATE ON decision_outbox, hitl_cases, hitl_cases_default, tenant_callbacks TO hermes_app_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON compliance_knowledge_chunks, compliance_knowledge_chunks_default, pii_token_vault, event_inbox, checkpoints, checkpoint_writes, checkpoint_blobs TO hermes_app_role;
+
+-- 8. SAR-safe token wipe: dedicated owner role + SECURITY DEFINER sweep
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'hermes_token_wipe_owner') THEN
+        CREATE ROLE hermes_token_wipe_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+    END IF;
+END $$;
+
+GRANT USAGE ON SCHEMA public TO hermes_token_wipe_owner;
+GRANT SELECT ON hitl_cases TO hermes_token_wipe_owner;
+GRANT UPDATE (task_token_encrypted, token_wiped_at) ON hitl_cases TO hermes_token_wipe_owner;
+
+CREATE OR REPLACE FUNCTION fn_wipe_terminal_hitl_tokens(p_min_age INTERVAL DEFAULT INTERVAL '1 minute')
+RETURNS INTEGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+SET app.is_sar_authorized = 'true'
+AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    IF NULLIF(current_setting('app.current_tenant_id', true), '') IS NULL THEN
+        RAISE EXCEPTION 'app.current_tenant_id must be set before token wipe';
+    END IF;
+    UPDATE hitl_cases
+       SET task_token_encrypted = NULL,
+           token_wiped_at = NOW()
+     WHERE case_status IN ('DISPOSITIONED', 'CANCELLED')
+       AND task_token_encrypted IS NOT NULL
+       AND updated_at &lt;= NOW() - GREATEST(COALESCE(p_min_age, INTERVAL '1 minute'), INTERVAL '1 minute');
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    RETURN v_rows;
+END;
+$$;
+
+ALTER FUNCTION fn_wipe_terminal_hitl_tokens(INTERVAL) OWNER TO hermes_token_wipe_owner;
+REVOKE ALL ON FUNCTION fn_wipe_terminal_hitl_tokens(INTERVAL) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION fn_wipe_terminal_hitl_tokens(INTERVAL) TO hermes_app_role;
+
+COMMIT;
+</code></pre>
+    <p><strong>Reference adapter</strong> (<code>services/agent_orchestrator/adapters/tenant_postgres_saver.py</code>), tested against the schema above:</p>
+    <pre><code>"""TenantAwarePostgresSaver (CR-1): langgraph-checkpoint-postgres==3.3.0 against tenant-keyed tables.
+tenant_id is filled by the column DEFAULT from app.current_tenant_id; RLS scopes every read and write."""
+from langgraph.checkpoint.postgres import PostgresSaver
+
+def _tenant_sql(sql: str) -&gt; str:
+    out = " ".join(sql.split()).replace("ON CONFLICT (thread_id", "ON CONFLICT (tenant_id, thread_id")
+    assert "ON CONFLICT (tenant_id, thread_id" in out
+    return out
+
+class TenantAwarePostgresSaver(PostgresSaver):
+    UPSERT_CHECKPOINT_BLOBS_SQL = _tenant_sql(PostgresSaver.UPSERT_CHECKPOINT_BLOBS_SQL)
+    UPSERT_CHECKPOINTS_SQL = _tenant_sql(PostgresSaver.UPSERT_CHECKPOINTS_SQL)
+    UPSERT_CHECKPOINT_WRITES_SQL = _tenant_sql(PostgresSaver.UPSERT_CHECKPOINT_WRITES_SQL)
+    INSERT_CHECKPOINT_WRITES_SQL = _tenant_sql(PostgresSaver.INSERT_CHECKPOINT_WRITES_SQL)
+
+    def setup(self) -&gt; None:  # schema is owned by Migration 002; never run upstream DDL
+        raise RuntimeError("setup() is disabled: tables are created by migrations/002_cr1_extensions.sql")</code></pre>
+    <h3>CR-2: Complete 20 Mandatory VPC Interface Endpoints + S3 Gateway Endpoint &amp; Cost Re-Derivation (Amends PRD §6.1 Table 6.1-A &amp; All 8 Cost Sections)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §6.1 &amp; §3.2.1)</strong>
+        • Table 6.1-A listed only 6 VPC Interface Endpoints across 2 AZs, omitting 14 mandatory endpoints—including <code>sync-states</code> (Tier-0 Synchronous Express Workflows, separate from <code>states</code>), <code>lambda</code>, and <code>execute-api</code>—plus the S3 Gateway Endpoint.<br/>
+        • Quoted an unverified $240/mo PrivateLink figure across <code>§1.1.1</code>, <code>§1.3</code>, <code>§3.2.1</code>, <code>§3.2.2</code>, <code>§3.8.1</code>, <code>§7.3 (SEV-3)</code>, <code>§10.3</code>, and <code>§13.1 (A-1)</code>.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Expands Table 6.1-A to all <strong>20 Mandatory VPC Interface Endpoints &times; 2 AZs = 40 Endpoint-AZs</strong> (<code>us-east-1a</code> &amp; <code>us-east-1b</code>) + <strong>S3 Gateway Endpoint</strong> ($0/hr).<br/>
+        • Re-derives the fixed endpoint-hour baseline at <code>40 &times; $0.01/hr &times; 730 hrs = $292.00/mo</code> (before per-GB data processing), or <strong>$321.20/mo</strong> (44 endpoint-AZs) if both optional endpoints (<code>bedrock</code>, <code>rolesanywhere</code>) are enabled.<br/>
+        • Mandates re-derivation of the full $2,350/mo fixed infrastructure floor across all 8 impacted PRD cost sections under FinOps Gate <code>C-9</code>.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>Zero-IGW Runtime Integrity:</strong> Guarantees Bedrock runtime and Guardrail <code>ApplyGuardrail</code> calls (<code>bedrock-runtime</code>), Synchronous Express Workflows (<code>sync-states</code>), Lambda invocations, and Private API Gateway operate with zero public internet egress.<br/>
+        • <strong>FinOps Audit Precision:</strong> Grounds PrivateLink baseline costs in explicit AWS endpoint-AZ pricing math across all 8 PRD financial sections prior to Phase 1 exit.
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Complete 20 Mandatory VPC Interface Endpoints (40 Endpoint-AZs across <code>us-east-1a</code> &amp; <code>us-east-1b</code>) + S3 Gateway Endpoint:</strong><br/>
+      <code>bedrock-runtime</code>, <code>bedrock-agent-runtime</code>, <code>sagemaker.api</code>, <code>textract</code>, <code>kms</code>, <code>logs</code>, <code>sts</code>, <code>secretsmanager</code>, <code>events</code>, <code>sqs</code>, <code>states</code> (Standard/Async Step Functions), <code>sync-states</code> (Tier-0 Synchronous Express Workflows), <code>sns</code>, <code>ecr.api</code>, <code>ecr.dkr</code>, <code>appconfigdata</code>, <code>xray</code>, <code>monitoring</code>, <code>lambda</code>, and <code>execute-api</code> + <strong>S3 Gateway Endpoint</strong> ($0/hr).<br/>
+      <em>Optional endpoints (+2 endpoint-AZs = +$14.60/mo each):</em> <code>com.amazonaws.us-east-1.bedrock</code> only if a VPC workload makes Bedrock <em>control-plane</em> calls (runtime and <code>ApplyGuardrail</code> use <code>bedrock-runtime</code>); <code>com.amazonaws.us-east-1.rolesanywhere</code> (Gate <code>C-8</code>) if IAM Roles Anywhere is used inside the zero-IGW VPC.<br/>
+      <em>Cost Sections Mandated for Gate C-9 Re-Derivation ($292.00/mo baseline &amp; $2,350/mo fixed floor):</em> <code>§1.1.1</code>, <code>§1.3</code>, <code>§3.2.1</code>, <code>§3.2.2</code>, <code>§3.8.1</code>, <code>§7.3 (SEV-3)</code>, <code>§10.3</code>, and <code>§13.1 (A-1)</code>.
+    </div>
+
+    <h3>CR-3: New PRD §8.6 — Hardened Internal Layer 16 HITL Workbench REST API Contract (<code>services/fastapi_gateway/routers/hitl_internal_router.py</code>)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §8 &amp; §2.4.2)</strong>
+        • Defined external APIs (§8.1–§8.5) and portal UX (Table 2.4.2-B), but omitted the internal Portal-to-Gateway REST contract.<br/>
+        • Assumed Amazon Cognito Hosted UI / ALB <code>authenticate-cognito</code> inside a zero-IGW VPC (unsupported over AWS PrivateLink).<br/>
+        • Left <code>202 Accepted</code> vs. <code>200 OK</code> decision responses, Checker <code>/release</code> state handling, <code>ESCALATED_SLA</code> dual-control rules, and Auditor Read-Only RBAC unspecified.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Adds PRD §8.6 specifying all <strong>7 internal routes</strong> under <code>/v1/internal/hitl/cases</code> behind Internal ALB + <strong>Private Enterprise Corporate IdP (OIDC / SAML 2.0 + Hardware MFA)</strong> reachable over Direct Connect / Transit Gateway.<br/>
+        • Enforces DB <code>RESTRICTIVE</code> RLS (returning <code>0 rows</code> to SQL) translated by FastAPI into <code>HTTP 404</code> across all 7 routes, four-role RBAC (Investigator, Supervisor, BSA Officer, <strong>Auditor Read-Only</strong>), <code>202 Accepted</code> on dual-control Maker submit vs. <code>200 OK</code> on final disposition, Checker <code>/release</code> preserving <code>PENDING_CHECKER</code>, and mandatory second-approver check on escalated dual-control cases.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>Zero-IGW Authentication:</strong> Eliminates internet-egress dependency for investigator SSO/MFA login.<br/>
+        • <strong>State &amp; Segregation Integrity:</strong> Prevents Checkers from resetting <code>PENDING_CHECKER</code> back to <code>IN_REVIEW</code>, blocks dual-control bypasses during SLA escalation, enforces Auditor read-only access, and prevents SAR existence leakage.
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 8%;">Method</th>
+          <th style="width: 31%;">Internal Route (Internal ALB + Corp IdP MFA)</th>
+          <th style="width: 61%;">Hardened Contract, State Transitions &amp; Four-Role RBAC Invariant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td><code>/v1/internal/hitl/cases</code></td><td><strong>All 4 Portal Roles (incl. Auditor Read-Only):</strong> Tenant-scoped queue listing (<code>PENDING_REVIEW</code>, <code>IN_REVIEW</code>, <code>PENDING_CHECKER</code>, <code>ESCALATED_SLA</code>); DB <code>RESTRICTIVE</code> SAR policy returns <code>0 rows</code> for unauthorized callers.</td></tr>
+        <tr><td><code>GET</code></td><td><code>/v1/internal/hitl/cases/{case_id}</code></td><td><strong>All 4 Portal Roles (incl. Auditor Read-Only):</strong> Returns tokenized evidence packet, <code>review_notes_tokenized</code>, and <code>explainability_trace</code>; direct SQL RLS returns <code>0 rows</code> on tenant or SAR mismatch, which FastAPI translates into <code>HTTP 404 Not Found</code>.</td></tr>
+        <tr><td><code>POST</code></td><td><code>/v1/internal/hitl/cases/{case_id}/claim</code></td><td><strong>Investigator / Supervisor / BSA Officer (Auditor &rarr; <code>403 Forbidden</code>):</strong> Atomic <code>UPDATE ... WHERE row_version = :v AND (claimed_by IS NULL OR claim_expires_at &lt; NOW())</code> sets <code>claimed_by = caller_id</code> and <code>claim_expires_at = NOW() + INTERVAL '30 minutes'</code>. Transitions <code>PENDING_REVIEW &rarr; IN_REVIEW</code>; preserves <code>PENDING_CHECKER</code> (enforcing <code>caller_id &lt;&gt; maker_id</code>) and preserves <code>ESCALATED_SLA</code> for Supervisor/BSA claim.<br/><em>P1 SLA Escalation Rule:</em> The P1 15m SLA timer runs independently of the 30m claim TTL; upon SLA expiry, EventBridge transitions the case to <code>ESCALATED_SLA</code> (or creates a child case linked via <code>parent_case_id</code> with <code>escalation_seq + 1</code>), notifies Supervisor/BSA queue, and clears expired claims.</td></tr>
+        <tr><td><code>POST</code></td><td><code>/v1/internal/hitl/cases/{case_id}/release</code></td><td><strong>Active Claimant / Supervisor / BSA Officer (Auditor &rarr; <code>403 Forbidden</code>):</strong> Clears <code>claimed_by = NULL</code>, <code>claim_expires_at = NULL</code>; returns <code>IN_REVIEW</code> cases to <code>PENDING_REVIEW</code> while preserving <code>PENDING_CHECKER</code> (Checker lock release) or <code>ESCALATED_SLA</code> states.</td></tr>
+        <tr><td><code>POST</code></td><td><code>/v1/internal/hitl/cases/{case_id}/rehydrate</code></td><td><strong>Active Claimant Only (Auditor &rarr; <code>403 Forbidden</code>):</strong> Verifies <code>claimed_by == caller_id AND claim_expires_at &gt; NOW()</code> + SAR authorization; JIT decrypts <code>pii_token_vault</code> via tenant KMS CMK inside investigator session (CloudTrail KMS Data Event audited; never logged to CloudWatch/SQS/WORM).</td></tr>
+        <tr><td><code>POST</code></td><td><code>/v1/internal/hitl/cases/{case_id}/decision</code></td><td><strong>Active Claimant Only (Auditor &rarr; <code>403 Forbidden</code>):</strong> Enforces optimistic <code>row_version</code> lock.<br/>• <em>Single-Control (<code>requires_dual_control = FALSE</code>):</em> Sets <code>case_status = 'DISPOSITIONED'</code>, writes <code>decision_outbox</code>, fires Lambda <code>SendTaskSuccess</code>, and returns <strong><code>HTTP 200 OK</code></strong>.<br/>• <em>Dual-Control Maker (<code>requires_dual_control = TRUE</code> &amp; <code>case_status IN ('IN_REVIEW','ESCALATED_SLA')</code>):</em> Sets <code>maker_id = caller_id</code>, clears Maker claim (<code>claimed_by = NULL</code>, <code>claim_expires_at = NULL</code>), sets <code>case_status = 'PENDING_CHECKER'</code> <strong>without</strong> firing <code>SendTaskSuccess</code>, and returns <strong><code>HTTP 202 Accepted</code></strong>.<br/>• <em>Dual-Control Checker (<code>case_status = 'PENDING_CHECKER'</code> &amp; <code>caller_id &lt;&gt; maker_id</code>):</em> <code>APPROVE</code> sets <code>checker_id = caller_id</code>, <code>case_status = 'DISPOSITIONED'</code> (enforced by DB <code>chk_dual_control_completion</code>), fires Lambda <code>SendTaskSuccess</code>, and returns <strong><code>HTTP 200 OK</code></strong>; <code>RETURN_TO_MAKER</code> resets <code>checker_id = NULL</code>, clears claim, appends tokenized note, and returns state to <code>PENDING_REVIEW</code> (<code>HTTP 200 OK</code>).</td></tr>
+        <tr><td><code>POST</code></td><td><code>/v1/internal/hitl/cases/{case_id}/cancel</code></td><td><strong>System Automation / Supervisor / BSA Officer Only (Investigator &amp; Auditor &rarr; <code>403 Forbidden</code>):</strong> Withdraws open task on superseding event (enforcing SAR isolation), sets <code>case_status = 'CANCELLED'</code>, and starts the &le;15m cryptographic task-token wipe timer.</td></tr>
+      </tbody>
+    </table>
+    <h3>CR-4: Unified Canary Rollout Progression &amp; Automated AppConfig Abort Thresholds (Amends PRD §3.6, §3.6.2, §7.1 Table 7.1-A, &amp; §10)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6)</strong>
+        • Contained conflicting canary ladders across <code>§3.6</code>, <code>§7.1</code>, and <code>§10</code> (<code>5%&rarr;25%&rarr;100%</code>, <code>20%&rarr;50%&rarr;100%</code>, and <code>10%&rarr;50%&rarr;100%</code>), while <code>§3.6.2</code> listed <code>10%&rarr;25%&rarr;50%&rarr;100%</code> without explicit 24h minimum dwell times per stage.<br/>
+        • Abort triggers were codified in <strong>Table 7.1-A</strong> (inside §7.1) but not bound across all rollout prose.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        &bull; Standardizes all passages (<code class="sec-ref">&sect;3.6</code>, <code class="sec-ref">&sect;3.6.2</code>, <code class="sec-ref">&sect;7.1</code>, <code class="sec-ref">&sect;10</code>) on the agreed 4-stage technical progression: <strong>10% &rarr; 25% &rarr; 50% &rarr; 100%</strong>, with <strong>[Proposed: 24h minimum dwell per partial stage / 72h minimum total canary soak]</strong> pending Week 0 sign-off.
+.<br/>
+        • Binds automated AWS AppConfig rollback to all 5 <strong>Table 7.1-A</strong> breach thresholds: (1) HTTP 5xx &gt; 0.50%, (2) P95 latency breach across 2 &times; 15m windows (<strong>&gt; 450 ms</strong> Profile A Hermes-Guard; <strong>&gt; 2.5 s</strong> Profile B Hermes-Scribe), (3) L18 faithfulness &lt; 0.90 on &gt; 5% samples, (4) Guardrail over-redaction &gt; 2.0%, and (5) blended token spend &gt; 20% above baseline.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>Deterministic Release Governance:</strong> Eliminates runbook ambiguity and enforces explicit per-profile P95 latency SLOs during production cutover.<br/>
+        • <strong>MRM Statistical Assurance:</strong> Guarantees at least 24 hours of production telemetry at each traffic tier before promotion.
+      </div>
+    </div>
+
+    <h3>CR-5: Phase 2 / Phase 3 Build &amp; Validation Schedule Alignment (Amends PRD §10.1 &amp; §10.2)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §10.1 &amp; §10.2)</strong>
+        • Table 10.1-A scheduled L9, L10, and L18 in Phase 3 (Weeks 7–12), conflicting with Table 10.2-A (Week 6 sandbox smoke test, Weeks 7–8 Dark Shadow mirroring, Week 8 MRM validation).<br/>
+        • Chart 10-A Gantt omitted the Week 8 MRM validation milestone.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Pulls <strong>L8 (Asynchronous Durable Workflow / Step Functions)</strong> &amp; <strong>L15 (Sandboxed Tool Execution)</strong> completion into <strong>Weeks 4–5</strong>, and <strong>L9 (Bounded LangGraph Orchestrator)</strong>, <strong>L10 (OPA 3-Turn Trajectory Governor)</strong>, and <strong>L18 (Tiered Grounding &amp; Faithfulness Gate)</strong> core build completion into <strong>Weeks 5–6</strong>.<br/>
+        • Clarifies Table 10.1-A (component build completion) vs. Table 10.1-B (9-phase baseline priority overlay &amp; phase exit deliverables), updates Phase 3 narrative, and adds the <strong>Week 8 MRM Gate</strong> to Chart 10-A.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>Critical-Path Protection:</strong> Unblocks Week 6 sandbox smoke testing, Weeks 7–8 Dark Shadow replay, and Week 8 MRM validation without schedule compression.
+      </div>
+    </div>
+
+    <h3>CR-6: Canonical Table Name Hygiene in PRD §5.1 Acceptance Criteria Callout</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §5.1)</strong>
+        • Acceptance Criteria callout referenced legacy table names (<code>hermes_audit_ledger</code>, <code>hermes_case_state</code>, <code>hermes_hitl_queue</code>).
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Replaces legacy names with canonical DDL names across all <strong>9 RLS-enforced parent tables</strong> (<code>compliance_knowledge_chunks</code>, <code>pii_token_vault</code>, <code>decision_outbox</code>, <code>hitl_cases</code>, <code>event_inbox</code>, <code>tenant_callbacks</code>, <code>checkpoints</code>, <code>checkpoint_writes</code>, <code>checkpoint_blobs</code>) plus explicit RLS on <code>hitl_cases_default</code> and <code>compliance_knowledge_chunks_default</code>.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>CI &amp; Audit Traceability:</strong> Aligns automated CI RLS fuzzing checks and compliance evidence 1-for-1 with deployed Aurora PostgreSQL objects.
+      </div>
+    </div>
+    <h3>CR-7: Reconciled Monorepo Directory Tree (Amends PRD §15 to Match Implementation Plan Rev 1.8)</h3>
+    <div class="delta-grid">
+      <div class="delta-box delta-before">
+        <strong class="label">What Was There Initially (PRD v1.0.6 §15)</strong>
+        • Omitted <code>docs/adr/</code>, separated <code>001_baseline_schema.sql</code> / <code>002_cr1_extensions.sql</code> migrations, <code>tests/</code>, and separated HITL services from the §15 monorepo layout.
+      </div>
+      <div class="delta-box delta-after">
+        <strong class="label">What Is Being Done (v1.0.7 Amendment)</strong>
+        • Merges v1.0.7 governance artifacts directly into <strong>Implementation Detail Plan Rev 1.8 p. 8's canonical monorepo tree</strong>—preserving all 6 services (<code>ingress_perimeter</code>, <code>predictive_router</code>, <code>agent_orchestrator</code>, <code>governance_audit</code>, <code>fastapi_gateway</code>, <code>streamlit_hitl_workbench</code>), <code>golden_aml_kyc_1500.jsonl</code>, <code>ADR-01..10</code>, OPA policies, and adding <code>tests/</code>.
+      </div>
+      <div class="delta-box delta-impact">
+        <strong class="label">Architectural &amp; Compliance Impact</strong>
+        • <strong>CI &amp; Engineering Continuity:</strong> Preserves every existing evaluation, Terraform, and service path while enforcing clear path-based gates for Migration 002 and production WORM lock.
+      </div>
+    </div>
+
+<pre><code>
+hermes-ai-os-aws/
+├── .github/workflows/
+│   ├── ci-bedrock-eval-gate.yaml
+│   └── nightly-adversarial-redteam.yaml
+├── docs/
+│   ├── prd/
+│   │   ├── Hermes_AI_OS_AWS_Enterprise_PRD_v1.0.7.md
+│   │   ├── Hermes_AI_OS_AWS_Enterprise_PRD_v1_0_7_Amendment_CR1-CR8_FINAL.html
+│   │   ├── week0_ci_evidence_final.txt           # Verified 32 of 32 passed on PG 16.14 + pgvector 0.8.2 (Run 52914020250)
+│   │   ├── week0_cr8_ci_evidence_2026-12-23.txt  # CR-8 Design-Specified Baseline (Not Yet Evidenced)
+│   │   └── week0_ci_evidence_rerun.txt
+│   ├── implementation/
+│   │   ├── Hermes_AI_OS_Implementation_Detail_Plan_Rev1.8.docx
+│   │   └── Hermes_AI_OS_Week0_SignOff_and_Commit_Summary-v5.docx
+│   └── adr/
+│       ├── ADR-01-through-ADR-04  # Core AWS Infra ADRs (see Plan Rev 1.8 §6.2)
+│       ├── ADR-05-three-band-risk-and-canary-abort-gates.md
+│       ├── ADR-06-hitl-task-token-wipe-and-sar-rls.md
+│       ├── ADR-07-worm-lock-and-outbox-immutability.md
+│       ├── ADR-08-private-corp-idp-oidc-zero-cognito.md
+│       ├── ADR-09-hitl-dual-control-and-escalation-lineage.md
+│       └── ADR-10-ai-dlc-software-factory-and-jev-control-plane.md
+├── migrations/
+│   ├── 001_baseline_schema.sql                        # Verbatim PRD v1.0.6 §5.1 DDL + hermes_app_role bootstrap
+│   ├── 002_cr1_extensions.sql                         # PostgreSQL 16.14-Hardened CR-1 Extensions & RLS Closure
+│   └── 003_signed_tenant_context.sql                  # HMAC Signed Tenant + Actor Session Context Binding 
+├── infra/
+│   └── terraform/
+│       ├── envs/
+│       │   ├── sandbox/                               # Active: S3 GOVERNANCE mode, retention_days = 1
+│       │   └── prod/                                  # Locked: Blocked until D-6 Legal + v1.0.7 Ratification
+│       └── modules/
+│           ├── privatelink_20_endpoints/              # 20 Mandatory Interface Endpoints (40 AZs) + S3 Gateway (CR-2)
+│           ├── s3_worm_ledger/                        # Precondition lock enforcing D-6 sign-off for prod
+│           ├── aurora/                                # PostgreSQL 16.14 + pgvector >= 0.8.2 + FORCE RLS (CR-1/CR-6)
+│           ├── valkey/                                # TLS-in-transit + KMS-at-rest rate-limit & session cache
+│           ├── hitl/                                  # Internal ALB + Private Corp OIDC IdP + SQS FIFO + SFN (CR-3)
+│           └── ingestion_account/                     # Isolated Controlled-Ingestion VPC + PrivateLink bridge
+├── policies/
+│   └── mcp/
+│   │   ├──{mcp_a2a_tool_allowlist.yaml,traceability_manifest.yaml}
+│   │   └──traceability_manifest.yaml
+│   └── opa/
+│       ├── trajectory_governor.rego                   # Enforces max 3-turn agent loop & tool allow-list
+│       ├── tenant_isolation.rego                      # Enforces JWT tenant_id propagation & zero-egress rules
+        └── hermes_governance.rego
+├── services/
+│   ├── ingress_perimeter/                             # SPIFFE/SPIRE mTLS + Presidio/DeBERTa PII vault tokenization
+│   ├── predictive_router/                             # Sub-100ms ONNX router (Profiles A, B, C)
+│   ├── agent_orchestrator/
+│   │   └── adapters/
+│   │       └── tenant_postgres_saver.py               # TenantAwarePostgresSaver (CR-1 §6 checkpoint RLS adapter)
+│   ├── governance_audit/                              # Async WORM ledger sealer + Merkle root builder
+│   ├── fastapi_gateway/
+│   │   └── routers/
+│   │       └── hitl_internal_router.py                # Internal-only HITL claim, disposition & token-wipe routes
+│   └── streamlit_hitl_workbench/                      # Analyst dual-control & SAR-isolated triage UI (L16)
+├── factory_supervisor/
+│   ├── jev_ci_supervisor.py                           # System One calibrated CI semantic supervisor (Choice/Score/Noul)
+│   └── schemas.py
+│   └── aidlc_gate_contracts.yaml                      # AI-DLC Inception -> Construction -> Operations gate rules
+├── evals/
+│   └── golden_aml_kyc_1500.jsonl                      # 1,500-case golden evaluation set (PR-AUC >= 0.925 gate)
+└── tests/
+    └── adversarial/{test_prompt_injection_mcp.py,test_cross_tenant_exfil_probes.py,regressions/}
+    ├── security/
+    │   ├── test_rls_tenant_and_sar_isolation.py
+    │   ├── test_dual_control_and_legal_hold.py
+    │   ├── test_token_wipe_and_audit_integrity.py
+    │   └── test_tenant_postgres_saver.py
+    └── integration/
+    │   ├── test_hitl_internal_router.py
+    │   └── test_cr1_rls_and_outbox.py
+    └── security/
+        └── test_cr8_governance_gates.py    
+    </code>
+  </pre>
+        
+  <!-- ==================== CR-8 AMENDMENT BLOCK (EXACT CR-6 / CR-7 STYLING) ==================== -->
+<div style="margin:26px 0 22px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color:#1F2328;">
+  <h3 style="font-size:17px; font-weight:700; color:#1F2328; margin:0 0 12px 0;">
+    CR-8: AI-DLC Software Factory, SDD Traceability, MCP/A2A Security, Jev CI Supervisor &amp; Nightly Red-Teaming (Amends PRD &sect;1.8, &sect;2.2, &sect;13.4, &sect;14, &sect;15.1&ndash;15.4, &sect;16 &amp; &sect;17)
+  </h3>
+
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; align-items:stretch;">
+    <!-- Column 1: Warm Amber/Yellow Tint + Top Amber Bar -->
+    <div style="background-color:#FFFDF5; border:1px solid #EAE2C6; border-top:4px solid #D97706; border-radius:8px; padding:14px 16px; font-size:13px; line-height:1.55;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.4px; color:#374151; text-transform:uppercase; margin-bottom:8px;">
+        WHAT WAS THERE INITIALLY (PRD V1.0.7 BASELINE)
+      </div>
+      <ul style="margin:0; padding-left:16px; color:#1F2328;">
+        <li style="margin-bottom:6px;">
+          PRD <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">&sect;15.3</code> &amp; <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">ADR-10</code> introduced AI-DLC, SDD, MCP/A2A, Jev, and Nightly Red-Teaming without normative <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">&sect;15.4</code> fail-closed behavioral contracts, FinOps token ceilings, or monorepo workflow paths.
+        </li>
+        <li>
+          Dangling section cross-pointers (<code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">&sect;15.4</code> in L6, <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">L8 ONNX</code> in Glossary) and <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Gate D-10</code> omitted from <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Table 13.4-A</code> and RACI <code style="background:#EEF2F6; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Table 14.1</code>.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Column 2: Soft Blue Tint + Top Blue Bar -->
+    <div style="background-color:#F5F9FF; border:1px solid #D0E1F9; border-top:4px solid #1D4ED8; border-radius:8px; padding:14px 16px; font-size:13px; line-height:1.55;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.4px; color:#374151; text-transform:uppercase; margin-bottom:8px;">
+        WHAT IS BEING DONE (V1.0.7 CR-8 AMENDMENT)
+      </div>
+      <ul style="margin:0; padding-left:16px; color:#1F2328;">
+        <li style="margin-bottom:6px;">
+          Adds normative <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">&sect;15.4</code> contracts &amp; monorepo delta (<code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">traceability_manifest.yaml</code>, signed <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">mcp_a2a_tool_allowlist.yaml</code>, <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">factory_supervisor/</code> sub-500ms Jev CI evaluator, <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">aidlc_gate_contracts.yaml</code>, and <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">nightly-adversarial-redteam.yaml</code>).
+        </li>
+        <li>
+          Registers <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Gate D-10</code> in <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Table 13.4-A</code>, adds 4 governance rows to RACI <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Table 14.1</code>, fixes <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">L6 &sect;15.3</code> &amp; Glossary definitions, and maps <code style="background:#E6EEF8; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">HERMES-W0-08..12</code>.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Soft Green Tint + Top Green Bar -->
+    <div style="background-color:#F4FBF7; border:1px solid #CBE7D8; border-top:4px solid #059669; border-radius:8px; padding:14px 16px; font-size:13px; line-height:1.55;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.4px; color:#374151; text-transform:uppercase; margin-bottom:8px;">
+        ARCHITECTURAL &amp; COMPLIANCE IMPACT
+      </div>
+      <ul style="margin:0; padding-left:16px; color:#1F2328;">
+        <li style="margin-bottom:6px;">
+          <strong>Zero-Egress &amp; Maker-Checker Safety:</strong> Preserves pure in-VPC ONNX runtime (<code style="background:#E4F3EB; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">ADR-03</code>) while gating live Jev routing behind <code style="background:#E4F3EB; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">Gate D-10</code> (MRM + CISO sign-off).
+        </li>
+        <li>
+          <strong>Fail-Closed Assurance:</strong> Enforces <code style="background:#E4F3EB; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">100%</code> SDD test coverage, KMS/cosign anti-rug-pull digests, <code style="background:#E4F3EB; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">&le;$0.04/PR</code> Jev CI cap, and automatic stage-to-prod promotion freeze on any <code style="background:#E4F3EB; color:#1F2328; padding:1px 5px; border-radius:4px; font-size:12px;">02:00 UTC</code> red-team regression escape.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+  <h3 style="margin-top:26px; margin-bottom:12px;">CR-8: Autonomous Software Factory, SDD/MCP Governance, Jev CI &amp; Nightly Red-Teaming (Amends PRD §1.8, §2.2, §13.4 D-10, §14, §15.1–§15.4.2, §16 &amp; ADR-10)</h3>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:20px;">
+    <div style="background:#FFFBEB; border:1px solid #FDE68A; border-top:3px solid #F59E0B; border-radius:6px; padding:14px 16px;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.04em; color:#92400E; margin-bottom:8px;">WHAT WAS THERE INITIALLY (PRD V1.0.6)</div>
+      <ul style="margin:0; padding-left:18px; font-size:13px; color:#1E293B; line-height:1.55;">
+        <li>No formal 7-step SDD requirement lifecycle or canonical <code>REQ-*@vX.Y</code> catalogue distinguishing Terraform, OPA, and <code>pytest</code> verification mappings.</li>
+        <li>Lacked an 8-claim Agent Identity &amp; Delegation Trust Registry (<code>agent_id</code>, <code>parent_agent_id</code>, <code>tenant_id</code>, <code>delegation_authorization</code>, <code>requested_capability</code>, <code>correlation_id</code>, <code>expiry_timestamp</code>, <code>cryptographic_signature</code>) and &le;60s revocation rules.</li>
+        <li>Omitted Jev's 7-state fail-closed decision matrix, non-override precedence, calibration/drift monitoring, separate AI-DLC (120K/story) vs. Jev (8K/PR) FinOps ceilings, 19-layer nightly red-team unfreeze governance, and the 10-point WORM Evidence Plane.</li>
+      </ul>
+    </div>
+
+    <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-top:3px solid #3B82F6; border-radius:6px; padding:14px 16px;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.04em; color:#1E40AF; margin-bottom:8px;">WHAT IS BEING DONE (V1.0.7 AMENDMENT)</div>
+      <ul style="margin:0; padding-left:18px; font-size:13px; color:#1E293B; line-height:1.55;">
+        <li><strong>SDD &amp; Canonical Catalogue (§15.4.1–§15.4.2):</strong> Enforces <code>PRD &rarr; REQ-ID &rarr; Architecture &rarr; Implementation &rarr; Automated Test &rarr; Evidence &rarr; Approval</code> across <code>REQ-SEC-001@v1.0</code>..<code>REQ-AIDLC-008@v1.0</code> in <code>policies/mcp/traceability_manifest.yaml</code>.</li>
+        <li><strong>Zero-Trust MCP/A2A &amp; Jev CI:</strong> Mandates 8-claim signed agent tokens (TTL &le; 5m, single-use <code>jti</code>, hop &le; 3) in <code>policies/mcp/mcp_a2a_tool_allowlist.yaml</code>, plus 7-state fail-closed Jev CI supervision (<code>&lt;500ms</code>, <code>&le;8K tokens/PR</code>, <code>&le;$0.04/PR</code>, weekly ECE &le; 0.05 calibration) in <code>factory_supervisor/jev_ci_supervisor.py</code>.</li>
+        <li><strong>AI-DLC, Red-Team &amp; 10-Point Evidence:</strong> Enforces <code>Generated &rarr; Validated &rarr; Signed &rarr; Reviewed &rarr; Approved &rarr; Released</code> (SLSA/cosign + SBOM; 120K/story &amp; $450/mo caps), <code>02:00 UTC</code> <code>nightly-adversarial-redteam.yaml</code> (19 layers, 24h P0 / 72h P1 SLA, 7-stage vuln lifecycle), and 10-point WORM evidence bundles in <code>factory_supervisor/schemas.py</code>.</li>
+      </ul>
+    </div>
+
+    <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-top:3px solid #10B981; border-radius:6px; padding:14px 16px;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.04em; color:#065F46; margin-bottom:8px;">ARCHITECTURAL &amp; COMPLIANCE IMPACT</div>
+      <ul style="margin:0; padding-left:18px; font-size:13px; color:#1E293B; line-height:1.55;">
+        <li><strong>Fail-Closed Control Plane:</strong> Jev cannot override deterministic tests, OPA policies, or human gates; any timeout, malformed output, or supervisor outage blocks merge/promotion (override requires signed Principal Architect + CISO break-glass logged to WORM).</li>
+        <li><strong>Automated Release Freeze &amp; CISO Unfreeze:</strong> Any nightly red-team escape automatically locks Stage &rarr; Prod promotion in AWS AppConfig until a regression test passes in <code>tests/adversarial/regressions/</code> and CISO signs off unfreeze.</li>
+        <li><strong>Independent CI Assurance:</strong> Design specification locked in PRD v1.0.7 (<strong>Not Yet Evidenced</strong>; no runtime/CI artifact exists yet—pending Phase 1 Week 2 CI &amp; Layer 19 WORM execution), separate from the 32/32 PostgreSQL 16.14 security tests recorded in <code>docs/prd/week0_ci_evidence_final.txt</code> <br> (Run <code>52914020250)</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+
+      <div class="callout">
+        <strong>Week 0 CI &amp; PostgreSQL 16.14 Verification Evidence (Executed December 31, 2026 &mdash; 32/32 Passed):</strong><br/>
+    &bull; <strong>Tier 1 — Sandbox Security Verification: COMPLETE (32/32 Passed):</strong> Fresh empty PostgreSQL 16.14 database (<code>0</code> pre-existing tables), <code>pgvector 0.8.2 (CVE-2026-3172 patched)</code>, non-superuser role <code>hermes_test_runner</code> (<code>rolsuper=False</code>, <code>rolbypassrls=False</code>, inherits <code>hermes_app_role</code>) &rarr; <strong>32/32 passed</strong> (local <code>2.02s</code> + GitHub Actions CI <code>0.57s</code> on PR #1 commit <code>738ae2e</code>, Run <code>52914020250</code>; archived at <code>docs/prd/week0_ci_evidence_final.txt</code>).<br/>
+    &bull; <strong>Artifact Cryptographic Binding (LF-Normalized SHA-256 via <code>*.sql -text</code> in <code>.gitattributes</code>):</strong><br/>
+    &nbsp;&nbsp;&ndash; <code>migrations/001_baseline_schema.sql</code>: <code>431568a6d670bec433cb69214d218127b537d4dcd838c2f3555ae6ddbb80cae3</code><br/>
+    &nbsp;&nbsp;&ndash; <code>migrations/002_cr1_extensions.sql</code>: <code>acce9be149ca90954dad9b56073f98b3a9b0f776b3d6908f0b71136c0ed9185f</code><br/>
+    &nbsp;&nbsp;&ndash; <code>migrations/003_signed_tenant_context.sql</code>: <code>594b48605751d9169de6649a83a9ee49e16a645eb1b1b76e729f45dff5a0ee3c</code><br/>
+    &bull; <strong>Tier 2 &amp; Tier 3 Status Separation:</strong> <strong>Tier 2 — Complete Architecture &amp; Load Verification:</strong> Pending (Weeks 1&ndash;16); <strong>Tier 3 — Formal Enterprise Governance Ratification:</strong> Pending (<code>HGD-01..HGD-13</code>). <code>docs/prd/week0_cr8_ci_evidence_2026-12-23.txt</code> records baseline contract specifications only; raw <code>opa test</code> and red-team execution logs remain pending Phase 1 CI runner instantiation.
+
+
+    </div>
+
+    <div class="callout-warn">
+      <strong>Proposed Operating Parameters Requiring Explicit Approver Sign-Off:</strong><br/>
+      1. <strong>1-Minute Token-Wipe Grace Window:</strong> <code>fn_wipe_terminal_hitl_tokens(INTERVAL '1 minute')</code> post-terminal commit (gives callback Lambda time to read the envelope-encrypted token before <code>NULL</code> overwrite).<br/>
+      2. <strong>30-Minute HITL Claim Expiry TTL:</strong> Atomic investigator/checker claim lock duration (<code>claim_expires_at = NOW() + INTERVAL '30 minutes'</code>).<br/>
+      3. <strong>24-Hour Minimum Canary Dwell per Stage:</strong> Minimum soak duration at each of the first three canary steps (<code>10% [24h] &rarr; 25% [24h] &rarr; 50% [24h] &rarr; 100%</code>).
+    </div>
+
+
+    <h2>3. Week 0 Ratification Sign-Off Ledger</h2>
+    <div class="callout">
+      <strong>Solo Builder / Principal AI PM Governance Note:</strong> During solo development and sandbox validation, the <strong>Principal AI PM / System Architect</strong> executes interim technical verification across all 8 CRs upon passing PostgreSQL 16 and CI security tests. Formal multi-stakeholder sign-offs across all 8 enterprise governance roles below remain mandatory prior to multi-tenant staging/production cutover.
+    </div>
+  <table>
+  <thead>
+        <tr>
+        <th style="width:28%;">Enterprise Governance Role</th>
+        <th style="width:32%;">Assigned CRs</th>
+        <th style="width:14%;">Jira JPD ID</th>
+        <th style="width:14%;">Status</th>
+        <th style="width:12%;">Sign-Off Date</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr><td>Principal AI Product Manager &amp; Enterprise Architect</td><td>CR-1 through CR-8 (Tier 1 Sandbox Security Verified: 32/32)</td><td><code>HGD-01..02</code></td><td><span class="badge-ready">Tier 1 Verified (32/32)</span></td><td>12 / 31 / 2026</td></tr>
+      <tr><td>Chief Information Security Officer &mdash; CISO</td><td>CR-1 (RLS/SAR/WORM/HMAC), CR-3 (Corp IdP), CR-8 (MCP/A2A &amp; Red-Team)</td><td><code>HGD-03..04</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>BSA / AML Compliance Officer</td><td>CR-1 &amp; CR-3 (SAR Isolation, Dual-Control &amp; WORM)</td><td><code>HGD-05..06</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>Model Risk Management &mdash; MRM Lead</td><td>CR-4 (Canary Gates), CR-5 (Week 8 MRM Gate), CR-8 (Gate D-10)</td><td><code>HGD-07..08</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>Data Protection / Privacy Officer &mdash; DPO</td><td>CR-1 (Token Wipe [Proposed: 1m grace]) &amp; Gate D-7 Crypto-Erasure</td><td><code>HGD-09..10</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>FinOps &amp; Cloud Infrastructure Lead</td><td>CR-2 (Gate C-9: $292.00/mo PL; $2,350 Pre-C-9 / $2,402 Interim Floor)</td><td><code>HGD-11</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>HITL Operations Lead</td><td>CR-1 &amp; CR-3 (HITL Queue SLA &amp; [Proposed: 30m Claim TTL])</td><td><code>HGD-12</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+      <tr><td>AI Platform Product Owner (Baseline)</td><td>PRD v1.0.7 (CR-1..CR-8) Scope Freeze &amp; Plan Rev 1.8 Alignment</td><td><code>HGD-13</code></td><td><span class="badge-pend">Pending Tier 3 Gate</span></td><td>____ / ____ / 2026</td></tr>
+    </tbody>
+  </table>
+
+  </div>
+</body>
+</html>
